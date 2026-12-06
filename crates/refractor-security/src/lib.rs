@@ -287,8 +287,8 @@ pub fn sanitize_html(raw_html: &str) -> String {
 /// and applies strict RFC 4180 quoting.
 pub fn sanitize_csv_cell(value: &str) -> String {
     let trimmed_leading = value.trim_start_matches([' ', '\t', '\r']);
-    let starts_with_formula = trimmed_leading.starts_with(['=', '+', '-', '@'])
-        || value.starts_with(['\t', '\r']);
+    let starts_with_formula =
+        trimmed_leading.starts_with(['=', '+', '-', '@']) || value.starts_with(['\t', '\r']);
 
     let mut text = if starts_with_formula {
         let mut prefixed = String::with_capacity(value.len() + 1);
@@ -470,9 +470,7 @@ pub fn validate_swizzle_target(
 ) -> Result<PathBuf, SwizzleValidationError> {
     let mut chars = component_name.chars();
     let valid_name = match chars.next() {
-        Some(first) if first.is_ascii_uppercase() => {
-            chars.all(|c| c.is_ascii_alphanumeric())
-        }
+        Some(first) if first.is_ascii_uppercase() => chars.all(|c| c.is_ascii_alphanumeric()),
         _ => false,
     };
     if !valid_name {
@@ -537,9 +535,18 @@ mod tests {
 
     #[test]
     fn sanitize_url_allows_safe_and_blocks_adversarial() {
-        assert_eq!(sanitize_url("https://example.com/path", false), "https://example.com/path");
-        assert_eq!(sanitize_url("http://localhost:3000", false), "http://localhost:3000");
-        assert_eq!(sanitize_url("mailto:hi@example.com", false), "mailto:hi@example.com");
+        assert_eq!(
+            sanitize_url("https://example.com/path", false),
+            "https://example.com/path"
+        );
+        assert_eq!(
+            sanitize_url("http://localhost:3000", false),
+            "http://localhost:3000"
+        );
+        assert_eq!(
+            sanitize_url("mailto:hi@example.com", false),
+            "mailto:hi@example.com"
+        );
         assert_eq!(sanitize_url("/docs/start", false), "/docs/start");
         assert_eq!(sanitize_url("#section", false), "#section");
 
@@ -549,7 +556,10 @@ mod tests {
         assert_eq!(sanitize_url("java\x00script:alert(1)", false), "");
         assert_eq!(sanitize_url("vbscript:msgbox(1)", false), "");
         assert_eq!(sanitize_url("//evil.example/payload", false), "");
-        assert_eq!(sanitize_url("data:text/html,<script>alert(1)</script>", true), "");
+        assert_eq!(
+            sanitize_url("data:text/html,<script>alert(1)</script>", true),
+            ""
+        );
 
         // Raster data URI opt-in
         let png = "data:image/png;base64,iVBORw0KGgo=";
@@ -567,13 +577,18 @@ mod tests {
         assert!(!clean.contains("javascript:"));
         assert!(!clean.contains("secret"));
         assert!(clean.contains("<p>Hello</p>"));
-        assert!(clean.contains(r#"<a href="https://example.com" rel="noopener noreferrer">Link</a>"#));
+        assert!(
+            clean.contains(r#"<a href="https://example.com" rel="noopener noreferrer">Link</a>"#)
+        );
     }
 
     #[test]
     fn sanitize_csv_neutralizes_owasp_formulas() {
         assert_eq!(sanitize_csv_cell("normal"), "normal");
-        assert_eq!(sanitize_csv_cell("=CMD|' /C calc'!A0"), "'=CMD|' /C calc'!A0");
+        assert_eq!(
+            sanitize_csv_cell("=CMD|' /C calc'!A0"),
+            "'=CMD|' /C calc'!A0"
+        );
         assert_eq!(sanitize_csv_cell("+1+1"), "'+1+1");
         assert_eq!(sanitize_csv_cell("-2+3"), "'-2+3");
         assert_eq!(sanitize_csv_cell("@SUM(1+1)"), "'@SUM(1+1)");
@@ -605,16 +620,25 @@ mod tests {
         assert!(ok.is_ok());
 
         let traversal = validate_swizzle_target("PrimaryButton", Path::new("../../etc"));
-        assert!(matches!(traversal, Err(SwizzleValidationError::UnsafeOutputPath(_))));
+        assert!(matches!(
+            traversal,
+            Err(SwizzleValidationError::UnsafeOutputPath(_))
+        ));
         if let Err(err) = traversal {
             assert!(err.to_string().contains("unsafe output path"));
         }
 
         let empty_out = validate_swizzle_target("PrimaryButton", Path::new(""));
-        assert!(matches!(empty_out, Err(SwizzleValidationError::UnsafeOutputPath(_))));
+        assert!(matches!(
+            empty_out,
+            Err(SwizzleValidationError::UnsafeOutputPath(_))
+        ));
 
         let bad_name = validate_swizzle_target("../Evil", Path::new("src/ui"));
-        assert!(matches!(bad_name, Err(SwizzleValidationError::InvalidComponentName(_))));
+        assert!(matches!(
+            bad_name,
+            Err(SwizzleValidationError::InvalidComponentName(_))
+        ));
         if let Err(err) = bad_name {
             assert!(err.to_string().contains("invalid component name"));
         }
@@ -637,7 +661,10 @@ mod tests {
         assert_eq!(sanitize_url("", false), "");
         assert_eq!(sanitize_url("./local/path", false), "./local/path");
         assert_eq!(sanitize_url("../parent/path", false), "../parent/path");
-        assert_eq!(sanitize_url("data:image/png;base64,!!!invalid!!!", true), "");
+        assert_eq!(
+            sanitize_url("data:image/png;base64,!!!invalid!!!", true),
+            ""
+        );
 
         // Non-finite fallback in clamp
         assert!((clamp_f32(f32::NAN, 1.0, 5.0, f32::NAN) - 1.0).abs() < f32::EPSILON);

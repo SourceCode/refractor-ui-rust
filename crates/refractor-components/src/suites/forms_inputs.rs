@@ -1,9 +1,7 @@
 //! Domain Suite 1/7 (`RUI-16`): Forms, Scheduling, Formatted Inputs, Complex Buttons,
 //! Complex Controls, Rich Content Creation & Drag-and-Drop (37 bespoke GPUI components).
 
-use gpui::{
-    App, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, px,
-};
+use gpui::{App, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, px};
 use refractor_core::{
     BaseProps, SurfaceVariant, active_theme, apply_component_override, color_str_to_hsla,
     optical_surface,
@@ -87,7 +85,11 @@ macro_rules! bespoke_input_widget {
                     .flex()
                     .flex_col()
                     .gap(px(8.0))
-                    .child(suite_header(&theme, self.title, Some(self.secondary.clone())));
+                    .child(suite_header(
+                        &theme,
+                        self.title,
+                        Some(self.secondary.clone()),
+                    ));
                 if self.base.disabled {
                     root = root.opacity(0.5);
                 }
@@ -97,7 +99,14 @@ macro_rules! bespoke_input_widget {
                 if let Some(ref ov) = self.base.style_override {
                     root = apply_component_override(root, ov);
                 }
-                render_form_kind(&theme, root, FormKind::$kind, self.value, self.numeric, self.items)
+                render_form_kind(
+                    &theme,
+                    root,
+                    FormKind::$kind,
+                    self.value,
+                    self.numeric,
+                    self.items,
+                )
             }
         }
     };
@@ -176,7 +185,12 @@ fn render_form_kind(
                 .flex_col()
                 .items_center()
                 .gap(px(4.0))
-                .child(div().text_size(px(13.0)).text_color(accent).child("⬆ Drop files or browse"))
+                .child(
+                    div()
+                        .text_size(px(13.0))
+                        .text_color(accent)
+                        .child("⬆ Drop files or browse"),
+                )
                 .child(div().text_size(px(11.0)).text_color(muted).child(value)),
         ),
         FormKind::Rating => {
@@ -262,7 +276,12 @@ fn render_form_kind(
                     .flex()
                     .flex_col()
                     .gap(px(3.0))
-                    .child(div().text_size(px(11.0)).text_color(kw).child("fn render(&mut self)"))
+                    .child(
+                        div()
+                            .text_size(px(11.0))
+                            .text_color(kw)
+                            .child("fn render(&mut self)"),
+                    )
                     .child(div().text_size(px(12.0)).text_color(code_fg).child(value)),
             )
         }
@@ -272,7 +291,10 @@ fn render_form_kind(
                 theme,
                 vec![
                     (SharedString::from("Hex"), value),
-                    (SharedString::from("WCAG AA"), SharedString::from("7.4:1 Pass")),
+                    (
+                        SharedString::from("WCAG AA"),
+                        SharedString::from("7.4:1 Pass"),
+                    ),
                 ],
             )),
         FormKind::RichHtmlSurface => {
@@ -304,7 +326,10 @@ fn render_form_kind(
         FormKind::DualList => {
             let entries = if items.is_empty() {
                 vec![
-                    (SharedString::from("Available"), SharedString::from("12 items")),
+                    (
+                        SharedString::from("Available"),
+                        SharedString::from("12 items"),
+                    ),
                     (SharedString::from("Selected"), value),
                 ]
             } else {
@@ -332,52 +357,268 @@ fn render_form_kind(
 }
 
 // Form Inputs & Selection Controls (4)
-bespoke_input_widget!(DateTimePicker, "Date & Time Picker", "ISO-8601", "2026-11-22 14:30", DateSchedule);
-bespoke_input_widget!(FileDropzone, "File Dropzone", "Upload", "PNG, PDF, JSON up to 25 MB", Dropzone);
-bespoke_input_widget!(RatingControl, "Rating Control", "5-Star", "4.5 / 5.0", Rating);
-bespoke_input_widget!(SearchWithSuggestions, "Search With Suggestions", "Autocomplete", "Search 314 components...", WellField);
+bespoke_input_widget!(
+    DateTimePicker,
+    "Date & Time Picker",
+    "ISO-8601",
+    "2026-11-22 14:30",
+    DateSchedule
+);
+bespoke_input_widget!(
+    FileDropzone,
+    "File Dropzone",
+    "Upload",
+    "PNG, PDF, JSON up to 25 MB",
+    Dropzone
+);
+bespoke_input_widget!(
+    RatingControl,
+    "Rating Control",
+    "5-Star",
+    "4.5 / 5.0",
+    Rating
+);
+bespoke_input_widget!(
+    SearchWithSuggestions,
+    "Search With Suggestions",
+    "Autocomplete",
+    "Search 314 components...",
+    WellField
+);
 
 // Date, Time & Scheduling Fields (6)
-bespoke_input_widget!(CombinedDateTimePicker, "Combined Date & Time", "UTC", "2026-11-22T20:00Z", DateSchedule);
-bespoke_input_widget!(DateRangePicker, "Date Range Picker", "Range", "Nov 01 – Nov 30, 2026", DateSchedule);
-bespoke_input_widget!(DurationInput, "Duration Input", "ISO Duration", "02h 15m 30s", NumericSpin);
-bespoke_input_widget!(MonthQuarterYearPicker, "Month / Quarter / Year", "Fiscal", "Q4 2026", DateSchedule);
-bespoke_input_widget!(RecurrenceBuilder, "Recurrence Builder", "RRULE", "Every Mon, Wed, Fri", DateSchedule);
-bespoke_input_widget!(TimezoneSelector, "Timezone Selector", "IANA", "America/Los_Angeles (UTC-8)", WellField);
+bespoke_input_widget!(
+    CombinedDateTimePicker,
+    "Combined Date & Time",
+    "UTC",
+    "2026-11-22T20:00Z",
+    DateSchedule
+);
+bespoke_input_widget!(
+    DateRangePicker,
+    "Date Range Picker",
+    "Range",
+    "Nov 01 – Nov 30, 2026",
+    DateSchedule
+);
+bespoke_input_widget!(
+    DurationInput,
+    "Duration Input",
+    "ISO Duration",
+    "02h 15m 30s",
+    NumericSpin
+);
+bespoke_input_widget!(
+    MonthQuarterYearPicker,
+    "Month / Quarter / Year",
+    "Fiscal",
+    "Q4 2026",
+    DateSchedule
+);
+bespoke_input_widget!(
+    RecurrenceBuilder,
+    "Recurrence Builder",
+    "RRULE",
+    "Every Mon, Wed, Fri",
+    DateSchedule
+);
+bespoke_input_widget!(
+    TimezoneSelector,
+    "Timezone Selector",
+    "IANA",
+    "America/Los_Angeles (UTC-8)",
+    WellField
+);
 
 // Number, Currency & Formatted Type Fields (6)
-bespoke_input_widget!(CurrencyInput, "Currency Input", "USD", "$1,250.00", NumericSpin);
-bespoke_input_widget!(InternationalPhoneInput, "International Phone", "E.164", "+1 (415) 555-0199", WellField);
-bespoke_input_widget!(MaskedPatternInput, "Masked Pattern Input", "Mask", "94107-2048", WellField);
-bespoke_input_widget!(MeasurementUnitInput, "Measurement Unit Input", "SI", "24.0 px", NumericSpin);
+bespoke_input_widget!(
+    CurrencyInput,
+    "Currency Input",
+    "USD",
+    "$1,250.00",
+    NumericSpin
+);
+bespoke_input_widget!(
+    InternationalPhoneInput,
+    "International Phone",
+    "E.164",
+    "+1 (415) 555-0199",
+    WellField
+);
+bespoke_input_widget!(
+    MaskedPatternInput,
+    "Masked Pattern Input",
+    "Mask",
+    "94107-2048",
+    WellField
+);
+bespoke_input_widget!(
+    MeasurementUnitInput,
+    "Measurement Unit Input",
+    "SI",
+    "24.0 px",
+    NumericSpin
+);
 bespoke_input_widget!(NumericStepper, "Numeric Stepper", "Step", "42", NumericSpin);
-bespoke_input_widget!(ScrubbableNumberField, "Scrubbable Number", "Drag X", "120.0 fps", NumericSpin);
+bespoke_input_widget!(
+    ScrubbableNumberField,
+    "Scrubbable Number",
+    "Drag X",
+    "120.0 fps",
+    NumericSpin
+);
 
 // Complex Button & Action Variations (5)
-bespoke_input_widget!(ComboSplitButton, "Combo Split Button", "Action", "Run Build & Test", ActionCapsule);
-bespoke_input_widget!(HoldToConfirmButton, "Hold To Confirm", "Safety", "Hold 1.5s to Purge", ActionCapsule);
-bespoke_input_widget!(MultiStateCycleButton, "Multi-State Cycle", "Cycle", "Mode: Vivid", ActionCapsule);
-bespoke_input_widget!(SpeedDialButton, "Speed Dial Button", "FAB", "+ Quick Create", ActionCapsule);
-bespoke_input_widget!(StatefulAsyncButton, "Stateful Async Button", "Async", "Deploying v2.0.0...", ActionCapsule);
+bespoke_input_widget!(
+    ComboSplitButton,
+    "Combo Split Button",
+    "Action",
+    "Run Build & Test",
+    ActionCapsule
+);
+bespoke_input_widget!(
+    HoldToConfirmButton,
+    "Hold To Confirm",
+    "Safety",
+    "Hold 1.5s to Purge",
+    ActionCapsule
+);
+bespoke_input_widget!(
+    MultiStateCycleButton,
+    "Multi-State Cycle",
+    "Cycle",
+    "Mode: Vivid",
+    ActionCapsule
+);
+bespoke_input_widget!(
+    SpeedDialButton,
+    "Speed Dial Button",
+    "FAB",
+    "+ Quick Create",
+    ActionCapsule
+);
+bespoke_input_widget!(
+    StatefulAsyncButton,
+    "Stateful Async Button",
+    "Async",
+    "Deploying v2.0.0...",
+    ActionCapsule
+);
 
 // Complex Variations of Common Controls (7)
-bespoke_input_widget!(CascadingSelect, "Cascading Select", "Hierarchy", "Themes › Cyber › Cyberpunk", WellField);
-bespoke_input_widget!(CreatableCombobox, "Creatable Combobox", "Tags", "+ Create 'optical-glass'", WellField);
-bespoke_input_widget!(DualThumbSlider, "Dual Thumb Slider", "Range", "20% – 85%", SliderHistogram);
-bespoke_input_widget!(HistogramRangeSlider, "Histogram Range Slider", "Distribution", "P10 – P90", SliderHistogram);
-bespoke_input_widget!(RichSelectionCards, "Rich Selection Cards", "Cards", "Pro Studio", SelectionCards);
-bespoke_input_widget!(RotaryDial, "Rotary Dial", "Encoder", "72% / +6.0 dB", RotaryControl);
-bespoke_input_widget!(TriStateCheckbox, "Tri-State Checkbox", "Indeterminate", "Partial (4/7 selected)", SelectionCards);
+bespoke_input_widget!(
+    CascadingSelect,
+    "Cascading Select",
+    "Hierarchy",
+    "Themes › Cyber › Cyberpunk",
+    WellField
+);
+bespoke_input_widget!(
+    CreatableCombobox,
+    "Creatable Combobox",
+    "Tags",
+    "+ Create 'optical-glass'",
+    WellField
+);
+bespoke_input_widget!(
+    DualThumbSlider,
+    "Dual Thumb Slider",
+    "Range",
+    "20% – 85%",
+    SliderHistogram
+);
+bespoke_input_widget!(
+    HistogramRangeSlider,
+    "Histogram Range Slider",
+    "Distribution",
+    "P10 – P90",
+    SliderHistogram
+);
+bespoke_input_widget!(
+    RichSelectionCards,
+    "Rich Selection Cards",
+    "Cards",
+    "Pro Studio",
+    SelectionCards
+);
+bespoke_input_widget!(
+    RotaryDial,
+    "Rotary Dial",
+    "Encoder",
+    "72% / +6.0 dB",
+    RotaryControl
+);
+bespoke_input_widget!(
+    TriStateCheckbox,
+    "Tri-State Checkbox",
+    "Indeterminate",
+    "Partial (4/7 selected)",
+    SelectionCards
+);
 
 // Rich Input & Content Creation (6)
-bespoke_input_widget!(CodeEditor, "Code Editor", "Rust", "let theme = alabaster_theme();", CodeSurface);
-bespoke_input_widget!(ColorPicker, "Color Picker", "HSV / WCAG", "#E75C24", ColorSurface);
-bespoke_input_widget!(ImageCropper, "Image Cropper", "16:9", "1920 × 1080 crop", GraphCanvas);
-bespoke_input_widget!(InlineEditableField, "Inline Editable Field", "Inline", "Refractor Optical Workbench", WellField);
-bespoke_input_widget!(RichTextEditor, "Rich Text Editor", "Sanitized HTML", "<p>Optical glass typography</p>", RichHtmlSurface);
-bespoke_input_widget!(SignaturePad, "Signature Pad", "Vector Ink", "Signed • Verified", GraphCanvas);
+bespoke_input_widget!(
+    CodeEditor,
+    "Code Editor",
+    "Rust",
+    "let theme = alabaster_theme();",
+    CodeSurface
+);
+bespoke_input_widget!(
+    ColorPicker,
+    "Color Picker",
+    "HSV / WCAG",
+    "#E75C24",
+    ColorSurface
+);
+bespoke_input_widget!(
+    ImageCropper,
+    "Image Cropper",
+    "16:9",
+    "1920 × 1080 crop",
+    GraphCanvas
+);
+bespoke_input_widget!(
+    InlineEditableField,
+    "Inline Editable Field",
+    "Inline",
+    "Refractor Optical Workbench",
+    WellField
+);
+bespoke_input_widget!(
+    RichTextEditor,
+    "Rich Text Editor",
+    "Sanitized HTML",
+    "<p>Optical glass typography</p>",
+    RichHtmlSurface
+);
+bespoke_input_widget!(
+    SignaturePad,
+    "Signature Pad",
+    "Vector Ink",
+    "Signed • Verified",
+    GraphCanvas
+);
 
 // Interactive & Drag-and-Drop (3)
-bespoke_input_widget!(NodeGraphCanvas, "Node Graph Canvas", "DAG", "3 nodes • 2 edges", GraphCanvas);
-bespoke_input_widget!(SortableList, "Sortable List", "Keyboard DnD", "3 ordered items", DualList);
-bespoke_input_widget!(TransferList, "Transfer List", "Dual Pane", "4 assigned", DualList);
+bespoke_input_widget!(
+    NodeGraphCanvas,
+    "Node Graph Canvas",
+    "DAG",
+    "3 nodes • 2 edges",
+    GraphCanvas
+);
+bespoke_input_widget!(
+    SortableList,
+    "Sortable List",
+    "Keyboard DnD",
+    "3 ordered items",
+    DualList
+);
+bespoke_input_widget!(
+    TransferList,
+    "Transfer List",
+    "Dual Pane",
+    "4 assigned",
+    DualList
+);

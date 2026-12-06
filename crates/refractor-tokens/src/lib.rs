@@ -13,9 +13,11 @@ pub use color_math::{
 };
 pub use engine::{create_prism_theme, define_theme, resolve_defined_theme};
 pub use types::{
-    ComponentStyleOverride, DefinePrismThemeInput, DefinedPrismTheme, PaletteColorInput,
-    PrismTheme, PrismThemeOptions, RefractionIntensity, ThemeBackground, ThemeCollectionCategory,
-    ThemeControlsLayout, ThemeEditorColors, ThemeFxConfig, ThemeMaterial, ThemeMode,
-    ThemeMotionConfig, ThemeOptics, ThemeOverlayFx, ThemePalette, ThemePerformanceMode, ThemeShape,
-    ThemeTextColors, ThemeTokenValue, ThemeTypography, TypographyScale,
+    A11yPreferences, ComponentStyleOverride, DefinePrismThemeInput, DefinedPrismTheme,
+    DensityMetrics, OpticalMaterialPreset, OpticalMaterialTier, PaletteColorInput, PrismTheme,
+    PrismThemeOptions, ReducedMotionMode, RefractionIntensity, ThemeBackground,
+    ThemeCollectionCategory, ThemeControlsLayout, ThemeDensityMode, ThemeEditorColors,
+    ThemeFxConfig, ThemeMaterial, ThemeMode, ThemeMotionConfig, ThemeOptics, ThemeOverlayFx,
+    ThemePalette, ThemePerformanceMode, ThemeShape, ThemeTextColors, ThemeTokenValue,
+    ThemeTypography, TypographyScale,
 };

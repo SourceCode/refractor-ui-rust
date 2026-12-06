@@ -171,12 +171,19 @@ impl ShaderBudget {
 
     /// Computes DPR-capped and dimension-clamped backing pixel dimensions `(width, height)`.
     /// Defends against NaN, Infinity, zero, negative, and 8K/16K adversarial inputs.
-    pub fn effective_surface_size(&self, logical_width: f32, logical_height: f32, dpr: f32) -> (u32, u32) {
+    pub fn effective_surface_size(
+        &self,
+        logical_width: f32,
+        logical_height: f32,
+        dpr: f32,
+    ) -> (u32, u32) {
         let safe_w = clamp_f32(logical_width, 1.0, 16_384.0, 1.0);
         let safe_h = clamp_f32(logical_height, 1.0, 16_384.0, 1.0);
         let cap_dpr = clamp_f32(self.max_dpr, 0.5, MAX_SHADER_DPR, MAX_SHADER_DPR);
         let safe_dpr = clamp_f32(dpr, 0.5, cap_dpr, 1.0);
-        let max_dim = self.max_dimension_px.clamp(16, HARD_MAX_SHADER_DIMENSION_PX) as f32;
+        let max_dim = self
+            .max_dimension_px
+            .clamp(16, HARD_MAX_SHADER_DIMENSION_PX) as f32;
 
         let mut px_w = (safe_w * safe_dpr).round().max(1.0);
         let mut px_h = (safe_h * safe_dpr).round().max(1.0);

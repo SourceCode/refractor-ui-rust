@@ -22,7 +22,11 @@ pub struct AlertBanner {
 }
 
 impl AlertBanner {
-    pub fn new(title: impl Into<SharedString>, message: impl Into<SharedString>, tone: StatusTone) -> Self {
+    pub fn new(
+        title: impl Into<SharedString>,
+        message: impl Into<SharedString>,
+        tone: StatusTone,
+    ) -> Self {
         Self {
             title: title.into(),
             message: message.into(),
@@ -81,7 +85,12 @@ impl RenderOnce for AlertBanner {
                             .text_color(fg)
                             .child(self.title),
                     )
-                    .child(div().text_size(px(12.0)).text_color(muted).child(self.message)),
+                    .child(
+                        div()
+                            .text_size(px(12.0))
+                            .text_color(muted)
+                            .child(self.message),
+                    ),
             )
     }
 }
@@ -115,12 +124,7 @@ impl RenderOnce for ToastSnackbar {
             .flex_row()
             .items_center()
             .gap(px(12.0))
-            .child(
-                div()
-                    .text_size(px(16.0))
-                    .text_color(diamond_col)
-                    .child("◆"),
-            )
+            .child(div().text_size(px(16.0)).text_color(diamond_col).child("◆"))
             .child(
                 div()
                     .text_size(px(15.0))
@@ -286,12 +290,20 @@ impl RenderOnce for ModalDialog {
         let fg = color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(21, 30, 44));
         let muted = color_str_to_hsla(&theme.palette.text.secondary, RgbColor::new(100, 116, 139));
         optical_surface(&theme, SurfaceVariant::Slab)
-            .w(px(440.0))
+            .w_full()
+            .max_w(px(440.0))
+            .min_w_0()
             .p(px(22.0))
             .flex()
             .flex_col()
             .gap(px(10.0))
-            .child(div().text_size(px(18.0)).text_color(fg).child(self.title))
+            .child(
+                div()
+                    .text_size(px(18.0))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .text_color(fg)
+                    .child(self.title),
+            )
             .child(div().text_size(px(14.0)).text_color(muted).child(self.body))
     }
 }

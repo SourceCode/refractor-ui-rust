@@ -141,9 +141,13 @@ impl RefractorApp for OpticalWorkbench {
                 let id_clone = preset.id.clone();
                 let label = SharedString::from(preset.name.clone());
                 let btn = if preset.id == self.active_theme_id {
-                    PrimaryButton::new(label).size(ButtonSize::Sm).into_any_element()
+                    PrimaryButton::new(label)
+                        .size(ButtonSize::Sm)
+                        .into_any_element()
                 } else {
-                    SecondaryButton::new(label).size(ButtonSize::Sm).into_any_element()
+                    SecondaryButton::new(label)
+                        .size(ButtonSize::Sm)
+                        .into_any_element()
                 };
                 row = row.child(
                     div()
@@ -171,8 +175,9 @@ impl RefractorApp for OpticalWorkbench {
             }))
             .child(
                 SecondaryButton::new(format!(
-                    "Category {}/55: {active_group} ({}) →",
+                    "Category {}/{}: {active_group} ({}) →",
                     self.active_group_index + 1,
+                    groups.len(),
                     group_members.len()
                 ))
                 .size(ButtonSize::Sm),
@@ -183,7 +188,10 @@ impl RefractorApp for OpticalWorkbench {
             .on_click(cx.listener(|host, _ev, _win, cx| {
                 host.dispatch(WorkbenchMessage::ToggleOptics, cx);
             }))
-            .child(ToggleSwitch::new(self.optics_enabled).label("Optical Specular Refraction & FX Overlay"));
+            .child(
+                ToggleSwitch::new(self.optics_enabled)
+                    .label("Optical Specular Refraction & FX Overlay"),
+            );
 
         let tab_bar = div()
             .id("tab-switch")
@@ -194,7 +202,7 @@ impl RefractorApp for OpticalWorkbench {
             .child(PrismTabs::new(
                 vec![
                     SharedString::from("Overview"),
-                    SharedString::from("339 Components"),
+                    SharedString::from("491 Components"),
                     SharedString::from("67 Themes"),
                 ],
                 self.active_tab,
@@ -235,7 +243,7 @@ impl RefractorApp for OpticalWorkbench {
                             .gap(px(12.0))
                             .child(
                                 TopNavBar::new("Refractor Optical Glass UI Framework")
-                                    .subtitle("GPUI GPU-Accelerated • Iced Ergonomics • 339 Components • 67 Themes"),
+                                    .subtitle("GPUI GPU-Accelerated • Iced Ergonomics • 491 Components • 67 Themes"),
                             )
                             .child(Breadcrumbs::new(vec![
                                 SharedString::from("Workspace"),
@@ -265,7 +273,7 @@ impl RefractorApp for OpticalWorkbench {
                                                 "Catalog Components",
                                                 format!("{}", all_component_specs().len()),
                                             )
-                                            .delta("58 Categories • Open-Internals"),
+                                            .delta("76 Categories • Open-Internals"),
                                         ),
                                     )
                                     .child(
@@ -286,7 +294,7 @@ impl RefractorApp for OpticalWorkbench {
                             )
                             .child(
                                 PrismCard::new()
-                                    .kicker("LIVE OPTICAL SPECIMENS & 55-CATEGORY BROWSER")
+                                    .kicker("LIVE OPTICAL SPECIMENS & 76-CATEGORY BROWSER")
                                     .title("Controls, Data, FX & Terminal Surfaces")
                                     .child(
                                         div()
@@ -326,12 +334,12 @@ impl RefractorApp for OpticalWorkbench {
                                         vec![
                                             vec!["refractor-tokens".to_owned(), "Color Math & Theme Engine".to_owned(), "Verified".to_owned()],
                                             vec!["refractor-themes".to_owned(), "67 Multi-Material Themes".to_owned(), "Verified".to_owned()],
-                                            vec!["refractor-components".to_owned(), "339 GPUI Components".to_owned(), "Verified".to_owned()],
+                                            vec!["refractor-components".to_owned(), "491 GPUI Components".to_owned(), "Verified".to_owned()],
                                         ],
                                     ))
                                     .child(TerminalEmulator::new(vec![
                                         SharedString::from("$ cargo run -p refractor-cli -- check --strict"),
-                                        SharedString::from("Refractor check (strict=true): components=339/339, categories=58/58, themes=67/67"),
+                                        SharedString::from("Refractor check (strict=true): components=491/491, categories=76/76, themes=67/67"),
                                     ])),
                             ),
                     ),
@@ -342,7 +350,7 @@ impl RefractorApp for OpticalWorkbench {
                     theme.material.as_str(),
                     theme.fx.wallpaper_overlay.as_str()
                 ),
-                "Refractor UI v1.1.0 • GPUI 0.2.2 • Apache-2.0",
+                "Refractor UI v1.3.0 • GPUI 0.2.2 • Apache-2.0",
             ))
             .into_any_element()
     }
@@ -364,7 +372,10 @@ mod tests {
         let _ = app.update(WorkbenchMessage::SelectThemeCategory(
             ThemeCollectionCategory::CyberNeon,
         ));
-        assert_eq!(app.active_theme_category, ThemeCollectionCategory::CyberNeon);
+        assert_eq!(
+            app.active_theme_category,
+            ThemeCollectionCategory::CyberNeon
+        );
 
         let _ = app.update(WorkbenchMessage::SelectTheme("cyberpunk".to_owned()));
         assert_eq!(app.theme().name, "cyberpunk");

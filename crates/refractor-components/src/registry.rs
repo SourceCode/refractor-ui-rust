@@ -1,4 +1,4 @@
-//! Machine-readable 339-component documentation registry ported verbatim from `refractor-ui` v1.52.0
+//! Machine-readable 491-component documentation registry ported verbatim from `refractor-ui` v1.63.0
 //! with O(1) name lookup and precomputed lowercased search index.
 
 use std::collections::{BTreeSet, HashMap};
@@ -6,7 +6,7 @@ use std::sync::{LazyLock, OnceLock};
 
 use serde::{Deserialize, Serialize};
 
-const CATALOG_339_JSON: &str = include_str!("catalog_339.json");
+const CATALOG_491_JSON: &str = include_str!("catalog_491.json");
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ComponentBestPractice {
@@ -38,7 +38,7 @@ pub struct ComponentPropSpec {
     pub description: String,
 }
 
-/// Complete machine-readable metadata for one component in the 339-component catalog.
+/// Complete machine-readable metadata for one component in the 491-component catalog.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ComponentSpec {
@@ -85,10 +85,12 @@ static SEARCH_INDEX: LazyLock<Vec<String>> = LazyLock::new(|| {
         .collect()
 });
 
-/// Returns all 339 component specifications across all 58 categories.
+/// Returns all 491 component specifications across all 76 categories.
 pub fn all_component_specs() -> &'static [ComponentSpec] {
     REGISTRY
-        .get_or_init(|| serde_json::from_str::<Vec<ComponentSpec>>(CATALOG_339_JSON).unwrap_or_default())
+        .get_or_init(|| {
+            serde_json::from_str::<Vec<ComponentSpec>>(CATALOG_491_JSON).unwrap_or_default()
+        })
         .as_slice()
 }
 

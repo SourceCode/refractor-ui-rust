@@ -43,13 +43,18 @@ impl TextInput {
 impl RenderOnce for TextInput {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
-        let text_primary = color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(24, 32, 44));
+        let text_primary =
+            color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(24, 32, 44));
         let text_muted =
             color_str_to_hsla(&theme.palette.text.secondary, RgbColor::new(75, 88, 108));
         let is_empty = self.value.is_empty();
-        let shown = if is_empty { self.placeholder } else { self.value };
+        let shown = if is_empty {
+            self.placeholder
+        } else {
+            self.value
+        };
 
-        let mut wrapper = div().w_full().flex().flex_col();
+        let mut wrapper = div().w_full().min_w_0().flex().flex_col();
         if let Some(lbl) = self.label {
             wrapper = wrapper.child(
                 div()
@@ -64,11 +69,14 @@ impl RenderOnce for TextInput {
         wrapper.child(
             optical_surface(&theme, SurfaceVariant::Crystal)
                 .w_full()
+                .min_w_0()
                 .rounded(px(9999.0))
                 .p(px(4.0))
                 .child(
                     optical_surface(&theme, SurfaceVariant::Well)
                         .w_full()
+                        .min_w_0()
+                        .overflow_hidden()
                         .rounded(px(9999.0))
                         .h(px(44.0))
                         .px(px(16.0))
@@ -115,7 +123,8 @@ impl TextArea {
 impl RenderOnce for TextArea {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
-        let text_primary = color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(24, 32, 44));
+        let text_primary =
+            color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(24, 32, 44));
         let min_h = (f32::from(self.rows.max(2)) * 22.0 + 48.0).max(104.0);
         let mut wrapper = div().w_full().flex().flex_col();
         if let Some(lbl) = self.label {
@@ -306,7 +315,8 @@ impl RadioGroup {
 impl RenderOnce for RadioGroup {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
-        let text_primary = color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(24, 32, 44));
+        let text_primary =
+            color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(24, 32, 44));
         let mut col = div().flex().flex_col().gap(px(10.0));
         for (idx, opt) in self.options.into_iter().enumerate() {
             let active = idx == self.selected;
@@ -375,7 +385,11 @@ impl RangeSlider {
 
     pub fn normalized_fraction(&self) -> f32 {
         let safe_min = if self.min.is_finite() { self.min } else { 0.0 };
-        let safe_max = if self.max.is_finite() { self.max } else { 100.0 };
+        let safe_max = if self.max.is_finite() {
+            self.max
+        } else {
+            100.0
+        };
         let span = (safe_max - safe_min).abs();
         if span <= f32::EPSILON {
             return 0.0;
@@ -390,7 +404,8 @@ impl RenderOnce for RangeSlider {
         let theme = active_theme(cx);
         let pct = self.normalized_fraction();
         let safe_val = clamp_f32(self.value, self.min, self.max, self.min);
-        let text_primary = color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(51, 65, 85));
+        let text_primary =
+            color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(51, 65, 85));
 
         let mut col = div().w_full().flex().flex_col();
         if let Some(lbl) = self.label {
@@ -455,11 +470,13 @@ impl RenderOnce for RangeSlider {
     }
 }
 
-/// Optical glass dropdown select trigger.
+/// Optical glass dropdown select trigger (`refractor-ui` v1.55.1: opt-in `loading` C-ring).
 #[derive(Debug, Clone, IntoElement)]
 pub struct DropdownSelect {
     pub label: Option<SharedString>,
     pub selected_label: SharedString,
+    /// When `true`, renders the opt-in optical 3/4 C-ring loading indicator before the label.
+    pub loading: bool,
     pub base: BaseProps,
 }
 
@@ -468,12 +485,18 @@ impl DropdownSelect {
         Self {
             label: None,
             selected_label: selected_label.into(),
+            loading: false,
             base: BaseProps::new(),
         }
     }
 
     pub fn label(mut self, label: impl Into<SharedString>) -> Self {
         self.label = Some(label.into());
+        self
+    }
+
+    pub const fn loading(mut self, loading: bool) -> Self {
+        self.loading = loading;
         self
     }
 }
@@ -507,6 +530,30 @@ impl RenderOnce for DropdownSelect {
             );
         }
 
+        let mut left_group = div()
+            .flex()
+            .flex_row()
+            .items_center()
+            .min_w_0()
+            .overflow_hidden()
+            .gap(px(12.0));
+        if self.loading {
+            left_group = left_group.child(
+                div()
+                    .text_size(px(18.0))
+                    .font_weight(FontWeight::MEDIUM)
+                    .text_color(fg)
+                    .child("C"),
+            );
+        }
+        left_group = left_group.child(
+            div()
+                .text_size(px(15.0))
+                .font_weight(FontWeight::MEDIUM)
+                .text_color(fg)
+                .child(self.selected_label),
+        );
+
         wrapper.child(
             optical_surface(&theme, SurfaceVariant::Crystal)
                 .w_full()
@@ -519,27 +566,7 @@ impl RenderOnce for DropdownSelect {
                 .items_center()
                 .justify_between()
                 .gap(px(12.0))
-                .child(
-                    div()
-                        .flex()
-                        .flex_row()
-                        .items_center()
-                        .gap(px(12.0))
-                        .child(
-                            div()
-                                .text_size(px(18.0))
-                                .font_weight(FontWeight::MEDIUM)
-                                .text_color(fg)
-                                .child("C"),
-                        )
-                        .child(
-                            div()
-                                .text_size(px(15.0))
-                                .font_weight(FontWeight::MEDIUM)
-                                .text_color(fg)
-                                .child(self.selected_label),
-                        ),
-                )
+                .child(left_group)
                 .child(
                     div()
                         .h(px(40.0))

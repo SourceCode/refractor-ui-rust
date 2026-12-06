@@ -1,0 +1,238 @@
+[
+  {
+    "id": "glass",
+    "name": "Optical Glass",
+    "description": "Translucent refractive glass slabs with concentric SDF specular arcs, inner catchlight rims, and warm/cool caustic floor blooms.",
+    "surfaceTraits": [
+      "Concentric SDF specular highlight arcs",
+      "12px-14px backdrop blur kernel",
+      "Inner top catchlight rim & bottom depth shadow",
+      "Multi-layer caustic ambient bloom"
+    ],
+    "compatibleThemeCount": 5,
+    "sampleThemes": [
+      "alabaster",
+      "obsidian",
+      "amethyst",
+      "emerald-tide",
+      "solar-prism"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Glass;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "mica",
+    "name": "Desktop Mica",
+    "description": "Tinted ambient desktop translucency inspired by Windows 11 Mica with softer specular contrast and subtle wallpaper bleed.",
+    "surfaceTraits": [
+      "Low-contrast ambient tinting",
+      "Soft 12px blur falloff",
+      "Subtle hairline border definition"
+    ],
+    "compatibleThemeCount": 12,
+    "sampleThemes": [
+      "macos",
+      "win7",
+      "darkmode",
+      "ios17-frost",
+      "win11-mica",
+      "element-air"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Mica;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "bevel",
+    "name": "Classic 3D Bevel",
+    "description": "Crisp raised/sunken dual-edge 3D bevel borders inspired by Windows 95, Classic Mac, and Amiga workstations.",
+    "surfaceTraits": [
+      "Sharp 0px-2px corners",
+      "Top-left highlight / bottom-right shadow bevels",
+      "Zero blur for maximum pixel crispness"
+    ],
+    "compatibleThemeCount": 5,
+    "sampleThemes": [
+      "amiga",
+      "beos",
+      "solaris",
+      "windows95",
+      "windowsXP"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Bevel;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "brutalist",
+    "name": "Neo-Brutalist",
+    "description": "High-contrast solid slabs with bold dark borders and hard offset drop shadows without translucent blur.",
+    "surfaceTraits": [
+      "Thick 2px-3px solid border strokes",
+      "Hard zero-blur offset shadow",
+      "High-contrast typographic hierarchy"
+    ],
+    "compatibleThemeCount": 4,
+    "sampleThemes": [
+      "brutalist-web",
+      "industrial-warning",
+      "memphis-milano",
+      "paper-cutout"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Brutalist;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "neon",
+    "name": "Cyber Neon",
+    "description": "Dark luminous surfaces with glowing cyan/magenta rim borders and high-intensity emissive accent bloom.",
+    "surfaceTraits": [
+      "Emissive neon rim glow",
+      "Deep obsidian surface contrast",
+      "Pairs with CyberGrid and Scanlines overlays"
+    ],
+    "compatibleThemeCount": 8,
+    "sampleThemes": [
+      "akira-neo-tokyo",
+      "blade-runner-neon",
+      "cyberpunk",
+      "neon-dreams",
+      "outrun",
+      "synthwave"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Neon;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "crt",
+    "name": "Phosphor CRT",
+    "description": "Retro phosphor monitor aesthetic with curved dark bezel depth and RGB subpixel/scanline compatibility.",
+    "surfaceTraits": [
+      "Phosphor glow accent tint",
+      "Pairs with CrtRgb and Scanlines overlays",
+      "Monospace terminal legibility"
+    ],
+    "compatibleThemeCount": 1,
+    "sampleThemes": [
+      "hacker"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Crt;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "neumorphic",
+    "name": "Soft Neumorphic",
+    "description": "Extruded soft-UI surfaces sculpted from the background plane using dual-direction light and dark drop shadows.",
+    "surfaceTraits": [
+      "Dual-corner light/dark extrusion shadows",
+      "Low-border seamless surface blend",
+      "Recessed input wells"
+    ],
+    "compatibleThemeCount": 1,
+    "sampleThemes": [
+      "neumorphism"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Neumorphic;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "clay",
+    "name": "Claymorphic",
+    "description": "Plump, tactile 3D matte clay surfaces with inflated inner highlights, rounded pill geometry, and soft floor shadows.",
+    "surfaceTraits": [
+      "Generous pill and card radii",
+      "Inflated inner top-left highlight",
+      "Warm matte diffuse shading"
+    ],
+    "compatibleThemeCount": 1,
+    "sampleThemes": [
+      "soft-clay-ui"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Clay;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "paper",
+    "name": "Editorial Paper",
+    "description": "Tactile warm stationery surfaces with crisp ink typography, hairline rules, and optional subtle paper grain.",
+    "surfaceTraits": [
+      "High-contrast ink on matte stock",
+      "Hairline 1px editorial rules",
+      "Pairs with PaperGrain overlay"
+    ],
+    "compatibleThemeCount": 4,
+    "sampleThemes": [
+      "solarized-light",
+      "element-earth",
+      "zen-garden",
+      "e-ink-notebook"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Paper;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "flat",
+    "name": "Modern Flat",
+    "description": "Clean, distraction-free solid surfaces with zero blur and minimal elevation for maximum throughput and clarity.",
+    "surfaceTraits": [
+      "Zero backdrop blur overhead",
+      "Crisp 1px structural borders",
+      "Ideal for high-density data tables"
+    ],
+    "compatibleThemeCount": 12,
+    "sampleThemes": [
+      "adwaita",
+      "mint",
+      "ubuntu",
+      "monokai",
+      "nord",
+      "obsidian-stone"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Flat;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "chrome",
+    "name": "Brushed Chrome",
+    "description": "Metallic specular gradients with bright horizontal highlight bands, cool steel rims, and polished depth.",
+    "surfaceTraits": [
+      "Multi-stop metallic gradient sheen",
+      "10px specular reflection falloff",
+      "Machined edge border contrast"
+    ],
+    "compatibleThemeCount": 5,
+    "sampleThemes": [
+      "dreamcast-swirl",
+      "gamecube-purple",
+      "ps5-orbit",
+      "liquid-metal",
+      "y2k-liquid-chrome"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Chrome;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "pixel",
+    "name": "8-Bit Pixel",
+    "description": "Stepped crisp pixel-art borders and zero-radius retro console geometry without antialias softening.",
+    "surfaceTraits": [
+      "Strict 0px corner radius",
+      "Stepped pixel border styling",
+      "Zero blur & crisp integer alignment"
+    ],
+    "compatibleThemeCount": 5,
+    "sampleThemes": [
+      "gameboy-classic",
+      "sega-genesis",
+      "sega-saturn",
+      "snes-classic",
+      "mpc-beat-machine"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Pixel;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  },
+  {
+    "id": "resin",
+    "name": "Cast Resin",
+    "description": "Deep glossy translucent acrylic/resin surfaces with rich color saturation and wet-look top specular highlights.",
+    "surfaceTraits": [
+      "Deep saturated translucent tint",
+      "Wet-look specular catchlight arc",
+      "12px refractive depth blur"
+    ],
+    "compatibleThemeCount": 4,
+    "sampleThemes": [
+      "element-ether",
+      "glowing-resin",
+      "surreal-dreamlogic",
+      "translucent-slime"
+    ],
+    "rustSnippet": "use refractor_core::{optical_surface, SurfaceVariant};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeMaterial;\n\nlet mut theme = alabaster_theme();\ntheme.material = ThemeMaterial::Resin;\nlet surface = optical_surface(&theme, SurfaceVariant::Slab);"
+  }
+]

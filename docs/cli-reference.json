@@ -1,0 +1,149 @@
+{
+  "version": "1.3.0",
+  "binaries": [
+    {
+      "name": "refractor",
+      "crate": "refractor-cli",
+      "invocation": "cargo run -p refractor-cli -- <command>",
+      "commands": [
+        {
+          "command": "help",
+          "syntax": "refractor help",
+          "description": "Displays CLI version and complete usage summary.",
+          "flags": [],
+          "example": "cargo run -p refractor-cli -- help",
+          "exitCodes": {
+            "0": "Success"
+          }
+        },
+        {
+          "command": "component --list",
+          "syntax": "refractor component --list",
+          "description": "Lists all 491 components across 76 categories with group and display name.",
+          "flags": [
+            "--list"
+          ],
+          "example": "cargo run -p refractor-cli -- component --list",
+          "exitCodes": {
+            "0": "Success"
+          }
+        },
+        {
+          "command": "component <Name>",
+          "syntax": "refractor component <Name> [--dense | --detail full]",
+          "description": "Inspects a single component's metadata, props, keywords, best practices, and accessibility contracts.",
+          "flags": [
+            "--dense (single-line agent format)",
+            "--detail full (includes best practices & WCAG contracts)"
+          ],
+          "example": "cargo run -p refractor-cli -- component PrimaryButton --detail full",
+          "exitCodes": {
+            "0": "Component found",
+            "1": "Component not found"
+          }
+        },
+        {
+          "command": "docs theme",
+          "syntax": "refractor docs theme [--dense]",
+          "description": "Prints the Optical Glass & Multi-Material theme engine summary (67 themes, 13 materials, 9 overlays).",
+          "flags": [
+            "--dense"
+          ],
+          "example": "cargo run -p refractor-cli -- docs theme --dense",
+          "exitCodes": {
+            "0": "Success"
+          }
+        },
+        {
+          "command": "theme list",
+          "syntax": "refractor theme list",
+          "description": "Lists all 67 shipped themes with category, material archetype, overlay FX, and light/dark mode.",
+          "flags": [],
+          "example": "cargo run -p refractor-cli -- theme list",
+          "exitCodes": {
+            "0": "Success"
+          }
+        },
+        {
+          "command": "theme inspect <id>",
+          "syntax": "refractor theme inspect <id>",
+          "description": "Resolves and inspects a theme's palette, contrast text, material, overlay, and mode.",
+          "flags": [],
+          "example": "cargo run -p refractor-cli -- theme inspect alabaster",
+          "exitCodes": {
+            "0": "Theme found",
+            "1": "Theme not found"
+          }
+        },
+        {
+          "command": "swizzle <Name>",
+          "syntax": "refractor swizzle <Name> --out <dir>",
+          "description": "Generates a local Open-Internals copy of an allowlisted component into <dir> with path-traversal protection.",
+          "flags": [
+            "--out <dir> (default: src/ui)"
+          ],
+          "example": "cargo run -p refractor-cli -- swizzle PrimaryButton --out src/ui",
+          "exitCodes": {
+            "0": "File created",
+            "1": "Unknown component or security path-traversal rejection"
+          }
+        },
+        {
+          "command": "check",
+          "syntax": "refractor check [--strict]",
+          "description": "Verifies catalog integrity (491 components, 76 categories, 67 themes) and workspace safety.",
+          "flags": [
+            "--strict"
+          ],
+          "example": "cargo run -p refractor-cli -- check --strict",
+          "exitCodes": {
+            "0": "All checks passed",
+            "1": "Integrity failure"
+          }
+        }
+      ]
+    },
+    {
+      "name": "refractor-xtask",
+      "crate": "refractor-xtask",
+      "invocation": "cargo run -p refractor-xtask -- <command>",
+      "commands": [
+        {
+          "command": "check-repo",
+          "syntax": "cargo run -p refractor-xtask -- check-repo",
+          "description": "Enforces ADR-0001..ADR-0006, SemVer 2.0.0 lockstep, 491/76/67 catalog counts, and zero unsafe code.",
+          "flags": [],
+          "example": "cargo run -p refractor-xtask -- check-repo",
+          "exitCodes": {
+            "0": "All governance checks passed",
+            "1": "Governance violation"
+          }
+        },
+        {
+          "command": "export-catalog",
+          "syntax": "cargo run -p refractor-xtask -- export-catalog [--out <dir>]",
+          "description": "Exports authoritative themes.json, materials.json, effects.json, responsive.json, and components-registry.json directly from compiled Rust crates.",
+          "flags": [
+            "--out <dir> (default: docs)"
+          ],
+          "example": "cargo run -p refractor-xtask -- export-catalog --out docs",
+          "exitCodes": {
+            "0": "Export succeeded",
+            "1": "I/O or serialization error"
+          }
+        },
+        {
+          "command": "check-docs",
+          "syntax": "cargo run -p refractor-xtask -- check-docs",
+          "description": "Automated documentation coverage gate verifying 100% component/theme/material/effect coverage and zero stale counts.",
+          "flags": [],
+          "example": "cargo run -p refractor-xtask -- check-docs",
+          "exitCodes": {
+            "0": "Documentation coverage verified",
+            "1": "Missing or drifted documentation"
+          }
+        }
+      ]
+    }
+  ]
+}

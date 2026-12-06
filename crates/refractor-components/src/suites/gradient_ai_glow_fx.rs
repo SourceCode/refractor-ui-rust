@@ -943,16 +943,11 @@ impl RenderOnce for ReactiveInputShimmer {
             .child(display);
 
         if self.shimmer_trigger > 0 && theme.optics.performance_mode.allows_fx_overlays() {
-            field = field.child(
-                div()
-                    .absolute()
-                    .inset_0()
-                    .bg(linear_gradient(
-                        115.0,
-                        linear_color_stop(rgb_to_hsla(theme.palette.primary.rgb, 0.0), 0.2),
-                        linear_color_stop(accent, 0.55),
-                    )),
-            );
+            field = field.child(div().absolute().inset_0().bg(linear_gradient(
+                115.0,
+                linear_color_stop(rgb_to_hsla(theme.palette.primary.rgb, 0.0), 0.2),
+                linear_color_stop(accent, 0.55),
+            )));
         }
 
         let mut root = div().flex().flex_col().gap(px(6.0)).child(field);

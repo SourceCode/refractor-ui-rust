@@ -137,7 +137,13 @@ impl RenderOnce for DataTable {
 
         let mut header_row = div().flex().flex_row().gap(px(12.0)).pb(px(6.0));
         for h in self.headers {
-            header_row = header_row.child(div().flex_1().text_size(px(12.0)).text_color(muted).child(h));
+            header_row = header_row.child(
+                div()
+                    .flex_1()
+                    .text_size(px(12.0))
+                    .text_color(muted)
+                    .child(h),
+            );
         }
         table = table.child(header_row);
 
@@ -149,7 +155,13 @@ impl RenderOnce for DataTable {
                 .flex_row()
                 .gap(px(12.0));
             for cell in row {
-                r = r.child(div().flex_1().text_size(px(13.0)).text_color(fg).child(cell));
+                r = r.child(
+                    div()
+                        .flex_1()
+                        .text_size(px(13.0))
+                        .text_color(fg)
+                        .child(cell),
+                );
             }
             table = table.child(r);
         }
@@ -342,7 +354,11 @@ pub struct Accordion {
 }
 
 impl Accordion {
-    pub fn new(heading: impl Into<SharedString>, body: impl Into<SharedString>, expanded: bool) -> Self {
+    pub fn new(
+        heading: impl Into<SharedString>,
+        body: impl Into<SharedString>,
+        expanded: bool,
+    ) -> Self {
         Self {
             heading: heading.into(),
             body: body.into(),

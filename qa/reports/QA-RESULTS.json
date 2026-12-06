@@ -1,0 +1,61 @@
+{
+  "framework": "refractor-ui-rust",
+  "version": "1.3.0",
+  "timestamp": "2026-12-06 16:00 UTC",
+  "counts": {
+    "components": 491,
+    "categories": 76,
+    "themes": 67,
+    "materials": 13,
+    "shaders": 10,
+    "overlays": 9,
+    "crates": 7,
+    "apps": 3,
+    "adrs": 6
+  },
+  "documentationCoveragePct": 100.0,
+  "compileVerifiedComponents": 491,
+  "nativeScreenshotsCaptured": [
+    "parity-sheet-1-alabaster.png",
+    "parity-sheet-1-obsidian.png",
+    "parity-sheet-2-alabaster.png",
+    "parity-sheet-2-obsidian.png",
+    "studio-showcase-alabaster.png",
+    "studio-showcase-obsidian.png",
+    "task-manager-alabaster.png",
+    "workbench-alabaster.png",
+    "workbench-obsidian.png"
+  ],
+  "webQa": {
+    "passed": true,
+    "browsers": [
+      "chromium",
+      "firefox"
+    ],
+    "routesPassed": 25,
+    "routesTotal": 25,
+    "viewportsPassed": 13,
+    "viewportsTotal": 13,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "performance": {
+      "wallLoadMs": 654.8,
+      "domContentLoadedMs": 47,
+      "loadEventMs": 76,
+      "fcpMs": 280
+    }
+  },
+  "scores": {
+    "nativeWindowsDx12Composite": 9.71,
+    "documentationPortalComposite": 9.8,
+    "themesComposite": 9.7,
+    "materialsComposite": 9.7,
+    "effectsComposite": 9.7
+  },
+  "unverifiedBoundaries": [
+    "macOS Metal native visual capture (no macOS host)",
+    "Linux Vulkan/X11/Wayland native visual capture (no Linux host)",
+    "Upstream GPUI 0.2.2 OS accessibility tree bindings",
+    "Live public GitHub Pages URL after authorized git push"
+  ]
+}

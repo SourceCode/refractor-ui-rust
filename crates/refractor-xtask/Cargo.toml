@@ -11,7 +11,11 @@ authors.workspace = true
 
 [dependencies]
 refractor-components.workspace = true
+refractor-core.workspace = true
 refractor-themes.workspace = true
+refractor-tokens.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 toml.workspace = true
 
 [lints]

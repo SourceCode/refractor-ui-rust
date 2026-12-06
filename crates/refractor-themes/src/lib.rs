@@ -506,9 +506,10 @@ pub fn resolve_theme_by_id(id: &str) -> PrismTheme {
     {
         return cached.clone();
     }
-    RESOLVED_CACHE.first().cloned().unwrap_or_else(|| {
-        refractor_tokens::create_prism_theme(PrismThemeOptions::default())
-    })
+    RESOLVED_CACHE
+        .first()
+        .cloned()
+        .unwrap_or_else(|| refractor_tokens::create_prism_theme(PrismThemeOptions::default()))
 }
 
 /// Searches all 67 themes using the precomputed lowercased search index (zero per-theme allocations).
@@ -570,7 +571,11 @@ mod tests {
     #[test]
     fn catalog_contains_all_67_themes() {
         let themes = all_themes();
-        assert_eq!(themes.len(), 67, "expected 5 optical glass + 62 multi-material themes");
+        assert_eq!(
+            themes.len(),
+            67,
+            "expected 5 optical glass + 62 multi-material themes"
+        );
     }
 
     #[test]

@@ -229,7 +229,9 @@ pub fn create_prism_theme(options: PrismThemeOptions) -> PrismTheme {
             mono_family: options
                 .mono_family
                 .unwrap_or_else(|| "JetBrains Mono, monospace".to_owned()),
-            letter_spacing: options.letter_spacing.unwrap_or_else(|| "-0.01em".to_owned()),
+            letter_spacing: options
+                .letter_spacing
+                .unwrap_or_else(|| "-0.01em".to_owned()),
             h1: TypographyScale {
                 font_size_px: 28.0,
                 font_weight: 700,
@@ -311,7 +313,10 @@ pub fn define_theme(input: DefinePrismThemeInput) -> DefinedPrismTheme {
 }
 
 /// Resolves a [`DefinedPrismTheme`] into a concrete [`PrismTheme`] for the given mode.
-pub fn resolve_defined_theme(defined: &DefinedPrismTheme, mode_override: Option<ThemeMode>) -> PrismTheme {
+pub fn resolve_defined_theme(
+    defined: &DefinedPrismTheme,
+    mode_override: Option<ThemeMode>,
+) -> PrismTheme {
     let mut opts = defined.options.clone();
     if let Some(m) = mode_override {
         opts.mode = Some(m);
@@ -464,7 +469,10 @@ mod tests {
         assert_eq!(resolved.palette.mode, ThemeMode::Dark);
         assert_eq!(resolved.palette.primary.main, "#0EA5E9");
         assert_eq!(
-            resolved.custom_tokens.get("--prism-accent-glow").map(String::as_str),
+            resolved
+                .custom_tokens
+                .get("--prism-accent-glow")
+                .map(String::as_str),
             Some("#0284C7")
         );
     }

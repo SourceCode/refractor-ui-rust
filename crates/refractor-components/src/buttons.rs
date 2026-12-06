@@ -95,7 +95,10 @@ impl PrimaryButton {
 impl RenderOnce for PrimaryButton {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
-        let fg = color_str_to_hsla(&theme.palette.primary.contrast_text, RgbColor::new(255, 255, 255));
+        let fg = color_str_to_hsla(
+            &theme.palette.primary.contrast_text,
+            RgbColor::new(255, 255, 255),
+        );
         let mut surface = optical_surface(&theme, SurfaceVariant::PrimaryButton)
             .flex()
             .flex_row()
@@ -111,8 +114,10 @@ impl RenderOnce for PrimaryButton {
         if self.base.disabled {
             surface = surface.opacity(0.5);
         } else {
-            let hover_border =
-                color_str_to_hsla(&theme.palette.primary.light, theme.palette.primary.light_rgb);
+            let hover_border = color_str_to_hsla(
+                &theme.palette.primary.light,
+                theme.palette.primary.light_rgb,
+            );
             surface = surface
                 .cursor_pointer()
                 .hover(move |s| s.opacity(0.95).border_color(hover_border));
@@ -180,7 +185,10 @@ impl RenderOnce for SecondaryButton {
             SurfaceVariant::SecondaryButton
         };
         let fg = if self.cobalt {
-            color_str_to_hsla(&theme.palette.info.contrast_text, RgbColor::new(255, 255, 255))
+            color_str_to_hsla(
+                &theme.palette.info.contrast_text,
+                RgbColor::new(255, 255, 255),
+            )
         } else {
             color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(21, 30, 44))
         };
@@ -336,7 +344,10 @@ impl SplitButton {
 impl RenderOnce for SplitButton {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
-        let fg = color_str_to_hsla(&theme.palette.primary.contrast_text, RgbColor::new(255, 255, 255));
+        let fg = color_str_to_hsla(
+            &theme.palette.primary.contrast_text,
+            RgbColor::new(255, 255, 255),
+        );
         let sep = refractor_core::rgb_to_hsla(RgbColor::new(255, 255, 255), 0.25);
         optical_surface(&theme, SurfaceVariant::PrimaryButton)
             .flex()
@@ -395,7 +406,10 @@ impl FloatingActionButton {
 impl RenderOnce for FloatingActionButton {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
-        let fg = color_str_to_hsla(&theme.palette.primary.contrast_text, RgbColor::new(255, 255, 255));
+        let fg = color_str_to_hsla(
+            &theme.palette.primary.contrast_text,
+            RgbColor::new(255, 255, 255),
+        );
         let mut btn = optical_surface(&theme, SurfaceVariant::PrimaryButton)
             .flex()
             .flex_row()

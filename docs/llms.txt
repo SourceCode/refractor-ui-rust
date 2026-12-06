@@ -1,0 +1,31 @@
+# Refractor UI for Rust (v1.3.0)
+
+> Native GPU-accelerated Rust desktop UI framework built on Zed's GPUI (`gpui 0.2.2`) with Iced-inspired declarative ergonomics (`RefractorApp`), 491 components across 76 categories, 67 multi-material themes, 13 material archetypes, 10 optical shaders, 9 GPU FX overlays, and strict `#![forbid(unsafe_code)]` governance.
+
+## Authoritative Discovery Resources
+- Documentation Portal: https://sourcecode.github.io/refractor-ui-rust/
+- Component Catalog JSON (491 components): https://sourcecode.github.io/refractor-ui-rust/components.json
+- Theme Catalog JSON (67 themes): https://sourcecode.github.io/refractor-ui-rust/themes.json
+- Material Archetypes JSON (13 materials): https://sourcecode.github.io/refractor-ui-rust/materials.json
+- Shaders & Overlays JSON (10 shaders, 9 overlays): https://sourcecode.github.io/refractor-ui-rust/effects.json
+- Rust API Catalog JSON (7 crates): https://sourcecode.github.io/refractor-ui-rust/api-catalog.json
+- CLI Reference JSON: https://sourcecode.github.io/refractor-ui-rust/cli-reference.json
+- Documentation Index JSON: https://sourcecode.github.io/refractor-ui-rust/documentation-index.json
+- Full LLM Reference: https://sourcecode.github.io/refractor-ui-rust/llms-full.txt
+
+## Workspace Crates
+- `refractor-security`: Zero-dep URL, HTML, OWASP CSV, NaN/Inf, prototype-key, ReDoS-safe highlight, and swizzle path guards.
+- `refractor-tokens`: Pure Rust color math, WCAG 2.2 AA contrast derivation, `create_prism_theme`, `define_theme`.
+- `refractor-themes`: 67 shipped themes (5 Optical Glass presets + 62 multi-material themes across 9 categories).
+- `refractor-core`: GPUI `ThemeGlobal`, concentric SDF `optical_surface`, `OpticalBackdrop`, `FxOverlay`, `OpticalShaderKind`, `Breakpoint`, `SpringConfig`, `RefractorApp`.
+- `refractor-components`: 491 typed `RenderOnce` GPUI components across 76 categories.
+- `refractor-cli`: `component`, `docs`, `theme`, `swizzle`, `check`.
+- `refractor-xtask`: `check-repo`, `export-catalog`, `check-docs`.
+
+## Quick Start
+```rust
+use refractor_components::{PrimaryButton, ButtonSize};
+use refractor_core::{set_theme_by_id};
+
+let btn = PrimaryButton::new("Launch").size(ButtonSize::Md);
+```

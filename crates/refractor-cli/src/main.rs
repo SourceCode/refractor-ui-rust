@@ -15,9 +15,7 @@ use std::fs;
 use std::path::Path;
 use std::process::ExitCode;
 
-use refractor_components::{
-    all_component_groups, all_component_specs, find_component_spec,
-};
+use refractor_components::{all_component_groups, all_component_specs, find_component_spec};
 use refractor_security::validate_swizzle_target;
 use refractor_themes::{all_themes, find_theme};
 use refractor_tokens::{ThemeMaterial, ThemeOverlayFx};
@@ -49,17 +47,25 @@ fn cmd_component(args: &[String]) -> ExitCode {
             all_component_groups().len()
         );
         for spec in specs {
-            println!("  - {:<30} [{}] {}", spec.name, spec.group, spec.display_name);
+            println!(
+                "  - {:<30} [{}] {}",
+                spec.name, spec.group, spec.display_name
+            );
         }
         return ExitCode::SUCCESS;
     }
 
     let name = &args[0];
     let dense = args.iter().any(|a| a == "--dense");
-    let full = args.windows(2).any(|w| w[0] == "--detail" && w[1] == "full");
+    let full = args
+        .windows(2)
+        .any(|w| w[0] == "--detail" && w[1] == "full");
 
     let Some(spec) = find_component_spec(name) else {
-        eprintln!("Component '{name}' not found in the 339-component catalog.");
+        eprintln!(
+            "Component '{name}' not found in the {}-component catalog.",
+            all_component_specs().len()
+        );
         return ExitCode::FAILURE;
     };
 
@@ -81,7 +87,10 @@ fn cmd_component(args: &[String]) -> ExitCode {
     println!("Keywords: {}", spec.keywords.join(", "));
     println!("\nProps ({}):", spec.props.len());
     for p in &spec.props {
-        println!("  - {}: {} (default: {}) — {}", p.name, p.prop_type, p.default_value, p.description);
+        println!(
+            "  - {}: {} (default: {}) — {}",
+            p.name, p.prop_type, p.default_value, p.description
+        );
     }
 
     if full {
@@ -92,7 +101,10 @@ fn cmd_component(args: &[String]) -> ExitCode {
         }
         println!("\nAccessibility:");
         for a in &spec.accessibility {
-            println!("  - {} ({}, {}): {}", a.name, a.criterion, a.requirement, a.description);
+            println!(
+                "  - {} ({}, {}): {}",
+                a.name, a.criterion, a.requirement, a.description
+            );
         }
     }
 
@@ -198,7 +210,10 @@ fn cmd_swizzle(args: &[String]) -> ExitCode {
         .map_or("src/ui", |w| w[1].as_str());
 
     let Some(spec) = find_component_spec(name) else {
-        eprintln!("Refusing swizzle: '{name}' is not in the allowlisted 339-component catalog.");
+        eprintln!(
+            "Refusing swizzle: '{name}' is not in the allowlisted {}-component catalog.",
+            all_component_specs().len()
+        );
         return ExitCode::FAILURE;
     };
 
@@ -260,9 +275,9 @@ fn cmd_check(args: &[String]) -> ExitCode {
     let group_count = all_component_groups().len();
     let theme_count = all_themes().len();
 
-    let ok = comp_count == 339 && group_count == 58 && theme_count == 67;
+    let ok = comp_count == 491 && group_count == 76 && theme_count == 67;
     println!(
-        "Refractor check (strict={strict}): components={comp_count}/339, categories={group_count}/58, themes={theme_count}/67"
+        "Refractor check (strict={strict}): components={comp_count}/491, categories={group_count}/76, themes={theme_count}/67"
     );
     if ok {
         ExitCode::SUCCESS
@@ -329,7 +344,10 @@ mod tests {
 
     #[test]
     fn cli_rejects_unknown_and_adversarial_swizzle_inputs() {
-        assert_eq!(cmd_component(&["DoesNotExist".to_owned()]), ExitCode::FAILURE);
+        assert_eq!(
+            cmd_component(&["DoesNotExist".to_owned()]),
+            ExitCode::FAILURE
+        );
         assert_eq!(
             cmd_theme(&["inspect".to_owned(), "unknown-theme".to_owned()]),
             ExitCode::FAILURE
@@ -343,7 +361,11 @@ mod tests {
             ExitCode::FAILURE
         );
         assert_eq!(
-            cmd_swizzle(&["NotAComponent".to_owned(), "--out".to_owned(), "out".to_owned()]),
+            cmd_swizzle(&[
+                "NotAComponent".to_owned(),
+                "--out".to_owned(),
+                "out".to_owned()
+            ]),
             ExitCode::FAILURE
         );
     }

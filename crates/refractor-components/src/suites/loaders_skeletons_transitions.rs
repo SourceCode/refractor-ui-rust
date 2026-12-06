@@ -284,45 +284,52 @@ impl RenderOnce for OrbitalRingSpinner {
         let secondary = theme.palette.secondary.rgb;
         let muted = color_str_to_hsla(&theme.palette.text.secondary, RgbColor::new(71, 85, 105));
 
-        let ring = div()
-            .w(px(d))
-            .h(px(d))
-            .child(
-                canvas(
-                    |_b, _w, _cx| {},
-                    move |bounds: Bounds<Pixels>, (), window, _cx| {
-                        window.paint_quad(quad(
-                            bounds,
-                            Corners::all(px(d * 0.5)),
-                            rgb_to_hsla(primary, 0.0),
-                            Edges::all(px(sw)),
-                            rgb_to_hsla(secondary, 0.35),
-                            BorderStyle::Solid,
-                        ));
-                        let bead_d = (sw * 1.45).max(5.0);
-                        let bead = Bounds::new(
-                            point(
-                                bounds.origin.x + px(d * 0.5 - bead_d * 0.5),
-                                bounds.origin.y,
-                            ),
-                            size(px(bead_d), px(bead_d)),
-                        );
-                        window.paint_quad(quad(
-                            bead,
-                            Corners::all(px(bead_d * 0.5)),
-                            rgb_to_hsla(primary, 0.98),
-                            Edges::all(px(0.0)),
-                            rgb_to_hsla(primary, 0.0),
-                            BorderStyle::Solid,
-                        ));
-                    },
-                )
-                .size_full(),
-            );
+        let ring = div().w(px(d)).h(px(d)).child(
+            canvas(
+                |_b, _w, _cx| {},
+                move |bounds: Bounds<Pixels>, (), window, _cx| {
+                    window.paint_quad(quad(
+                        bounds,
+                        Corners::all(px(d * 0.5)),
+                        rgb_to_hsla(primary, 0.0),
+                        Edges::all(px(sw)),
+                        rgb_to_hsla(secondary, 0.35),
+                        BorderStyle::Solid,
+                    ));
+                    let bead_d = (sw * 1.45).max(5.0);
+                    let bead = Bounds::new(
+                        point(
+                            bounds.origin.x + px(d * 0.5 - bead_d * 0.5),
+                            bounds.origin.y,
+                        ),
+                        size(px(bead_d), px(bead_d)),
+                    );
+                    window.paint_quad(quad(
+                        bead,
+                        Corners::all(px(bead_d * 0.5)),
+                        rgb_to_hsla(primary, 0.98),
+                        Edges::all(px(0.0)),
+                        rgb_to_hsla(primary, 0.0),
+                        BorderStyle::Solid,
+                    ));
+                },
+            )
+            .size_full(),
+        );
 
-        let mut root = div().flex().flex_row().items_center().gap(px(8.0)).child(ring);
+        let mut root = div()
+            .flex()
+            .flex_row()
+            .items_center()
+            .gap(px(8.0))
+            .child(ring);
         if self.show_label {
-            root = root.child(div().text_size(px(12.0)).text_color(muted).child(self.label));
+            root = root.child(
+                div()
+                    .text_size(px(12.0))
+                    .text_color(muted)
+                    .child(self.label),
+            );
         }
 
         if let Some(ov) = theme.components.get(Self::component_name()) {
@@ -1033,7 +1040,12 @@ impl RenderOnce for AcousticActivityBar {
             );
         }
 
-        let mut root = div().flex().flex_row().items_center().gap(px(8.0)).child(bars);
+        let mut root = div()
+            .flex()
+            .flex_row()
+            .items_center()
+            .gap(px(8.0))
+            .child(bars);
         if self.show_label {
             root = root.child(
                 div()
@@ -1209,7 +1221,12 @@ impl RenderOnce for PipelinePulseLoader {
             .flex()
             .flex_col()
             .gap(px(6.0))
-            .child(div().text_size(px(11.0)).text_color(muted).child(self.label))
+            .child(
+                div()
+                    .text_size(px(11.0))
+                    .text_color(muted)
+                    .child(self.label),
+            )
             .child(track);
 
         if let Some(ov) = theme.components.get(Self::component_name()) {

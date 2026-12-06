@@ -4,9 +4,7 @@ use gpui::{
     AnyElement, App, FontWeight, IntoElement, ParentElement, RenderOnce, SharedString, Styled,
     Window, div, px,
 };
-use refractor_core::{
-    BaseProps, SurfaceVariant, active_theme, color_str_to_hsla, optical_surface,
-};
+use refractor_core::{BaseProps, SurfaceVariant, active_theme, color_str_to_hsla, optical_surface};
 use refractor_tokens::RgbColor;
 
 /// Decorative window caption button style for [`WindowTitlebar`].
@@ -113,38 +111,27 @@ impl RenderOnce for WindowTitlebar {
                 bar.child(title_group).child(win_controls)
             }
             WindowChromeStyle::MacTrafficLights => {
-                let dots = div()
-                    .flex()
-                    .flex_row()
-                    .items_center()
-                    .gap(px(6.0))
-                    .child(
-                        div()
-                            .w(px(10.0))
-                            .h(px(10.0))
-                            .rounded(px(999.0))
-                            .bg(color_str_to_hsla(&theme.palette.error.main, theme.palette.error.rgb)),
-                    )
-                    .child(
-                        div()
-                            .w(px(10.0))
-                            .h(px(10.0))
-                            .rounded(px(999.0))
-                            .bg(color_str_to_hsla(
+                let dots =
+                    div()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .gap(px(6.0))
+                        .child(div().w(px(10.0)).h(px(10.0)).rounded(px(999.0)).bg(
+                            color_str_to_hsla(&theme.palette.error.main, theme.palette.error.rgb),
+                        ))
+                        .child(div().w(px(10.0)).h(px(10.0)).rounded(px(999.0)).bg(
+                            color_str_to_hsla(
                                 &theme.palette.warning.main,
                                 theme.palette.warning.rgb,
-                            )),
-                    )
-                    .child(
-                        div()
-                            .w(px(10.0))
-                            .h(px(10.0))
-                            .rounded(px(999.0))
-                            .bg(color_str_to_hsla(
+                            ),
+                        ))
+                        .child(div().w(px(10.0)).h(px(10.0)).rounded(px(999.0)).bg(
+                            color_str_to_hsla(
                                 &theme.palette.success.main,
                                 theme.palette.success.rgb,
-                            )),
-                    );
+                            ),
+                        ));
                 bar.child(dots).child(title_group).child(div().w(px(40.0)))
             }
         }
@@ -178,17 +165,31 @@ impl WindowSplitter {
 }
 
 impl RenderOnce for WindowSplitter {
-    fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
         let divider = color_str_to_hsla(&theme.palette.divider, RgbColor::new(148, 163, 184));
-        div()
-            .flex()
-            .flex_row()
-            .w_full()
-            .gap(px(8.0))
-            .child(div().flex_1().child(self.left))
-            .child(div().w(px(2.0)).bg(divider))
-            .child(div().flex_1().child(self.right))
+        let stack = refractor_core::Breakpoint::from_window(window).is_mobile();
+        if stack {
+            div()
+                .flex()
+                .flex_col()
+                .w_full()
+                .min_w_0()
+                .gap(px(8.0))
+                .child(div().w_full().min_w_0().child(self.left))
+                .child(div().w_full().h(px(2.0)).bg(divider))
+                .child(div().w_full().min_w_0().child(self.right))
+        } else {
+            div()
+                .flex()
+                .flex_row()
+                .w_full()
+                .min_w_0()
+                .gap(px(8.0))
+                .child(div().flex_1().min_w_0().child(self.left))
+                .child(div().w(px(2.0)).bg(divider))
+                .child(div().flex_1().min_w_0().child(self.right))
+        }
     }
 }
 

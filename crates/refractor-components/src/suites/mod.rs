@@ -1,17 +1,24 @@
-//! Bespoke native Rust/GPUI domain suites replacing all 274 former catalog shells.
+//! Bespoke native Rust/GPUI domain suites.
 //!
 //! Together with the 40 flagship components in `buttons`, `inputs`, `navigation`, `display`,
-//! `feedback`, and `desktop`, all **339 components across all 58 categories** are bespoke
+//! `feedback`, and `desktop`, all **491 components across all 76 categories** are bespoke
 //! native GPUI `RenderOnce` implementations.
 
 pub mod ai_cli_observability;
+pub mod animated_media_tooling;
 pub mod charts_core;
 pub mod core_utilities_hardware;
+pub mod creative_studio_animation;
 pub mod desktop_os_files;
 pub mod enterprise_data_commerce;
 pub mod forms_inputs;
 pub mod gradient_ai_glow_fx;
+pub mod ide_property_designers;
 pub mod loaders_skeletons_transitions;
+pub mod motion_gestures_scroll;
+pub mod observability_apm_ops;
+pub mod optical_material_a11y_dx;
+pub mod page_builder_canvas;
 pub mod pro_media_audio;
 pub mod shader_optical_fx;
 
@@ -247,7 +254,8 @@ pub(crate) fn gpu_scatter_canvas(
                             point(bounds.origin.x + px(px_x), bounds.origin.y + px(px_y)),
                             size(px(*radius), px(*radius)),
                         );
-                        window.paint_quad(fill(dot, if idx % 2 == 0 { primary } else { secondary }));
+                        window
+                            .paint_quad(fill(dot, if idx % 2 == 0 { primary } else { secondary }));
                     }
                 },
             )

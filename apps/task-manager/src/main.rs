@@ -22,9 +22,7 @@ use refractor_core::{
 };
 use refractor_security::{build_safe_csv, clamp_f32};
 use refractor_themes::resolve_theme_by_id;
-use refractor_tokens::{
-    PrismTheme, RefractionIntensity, RgbColor, ThemeMaterial, ThemeOverlayFx,
-};
+use refractor_tokens::{PrismTheme, RefractionIntensity, RgbColor, ThemeMaterial, ThemeOverlayFx};
 
 /// Priority level for a task item.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -642,8 +640,7 @@ impl TaskManagerApp {
         theme: &PrismTheme,
         cx: &mut Context<'_, Self>,
     ) -> impl IntoElement {
-        let divider_col =
-            color_str_to_hsla(&theme.palette.divider, RgbColor::new(148, 163, 184));
+        let divider_col = color_str_to_hsla(&theme.palette.divider, RgbColor::new(148, 163, 184));
         let sep = || div().w_full().h(px(1.0)).my(px(4.0)).bg(divider_col);
 
         let mut panel = optical_surface(theme, SurfaceVariant::Slab)
@@ -857,7 +854,7 @@ impl TaskManagerApp {
                         div()
                             .id("menu-help-about")
                             .on_click(cx.listener(|this, _ev, _win, cx| {
-                                "Refractor Tasks v1.0.1 • Native GPUI + 13 Materials + 9 GPU FX"
+                                "Refractor Tasks v1.3.0 • Native GPUI + 13 Materials + 9 GPU FX"
                                     .clone_into(&mut this.state.status_message);
                                 this.state.close_menu();
                                 cx.notify();
@@ -912,7 +909,12 @@ impl Render for TaskManagerApp {
             ("cyberpunk", "Cyberpunk"),
         ];
 
-        let mut theme_row = div().flex().flex_row().flex_wrap().items_center().gap(px(6.0));
+        let mut theme_row = div()
+            .flex()
+            .flex_row()
+            .flex_wrap()
+            .items_center()
+            .gap(px(6.0));
         for (idx, (id, label)) in theme_presets.iter().enumerate() {
             let active = self.state.theme_id == *id;
             let btn = if active {
@@ -1042,7 +1044,9 @@ impl Render for TaskManagerApp {
                     };
                     this.sync_theme(cx);
                 }))
-                .child(ToggleSwitch::new(self.state.aesthetics.specular_highlight).label("Specular"));
+                .child(
+                    ToggleSwitch::new(self.state.aesthetics.specular_highlight).label("Specular"),
+                );
 
             let ambient_toggle = div()
                 .id("toggle-ambient-fx")
@@ -1060,11 +1064,8 @@ impl Render for TaskManagerApp {
                     this.sync_theme(cx);
                 }))
                 .child(
-                    SecondaryButton::new(format!(
-                        "Material: {} →",
-                        theme.material.as_str()
-                    ))
-                    .size(ButtonSize::Sm),
+                    SecondaryButton::new(format!("Material: {} →", theme.material.as_str()))
+                        .size(ButtonSize::Sm),
                 );
 
             let overlay_btn = div()
@@ -1315,11 +1316,9 @@ impl Render for TaskManagerApp {
                         this.state.toggle_task(task_id);
                         cx.notify();
                     }))
-                    .child(
-                        div()
-                            .opacity(if task.completed { 0.6 } else { 1.0 })
-                            .child(Checkbox::new(task.completed, SharedString::from(title_text))),
-                    );
+                    .child(div().opacity(if task.completed { 0.6 } else { 1.0 }).child(
+                        Checkbox::new(task.completed, SharedString::from(title_text)),
+                    ));
 
                 let priority_badge = div()
                     .id(("task-prio", task_id))
@@ -1328,7 +1327,10 @@ impl Render for TaskManagerApp {
                         this.state.cycle_task_priority(task_id);
                         cx.notify();
                     }))
-                    .child(BadgeStatus::new(task.priority.label(), task.priority.tone()));
+                    .child(BadgeStatus::new(
+                        task.priority.label(),
+                        task.priority.tone(),
+                    ));
 
                 let delete_btn = div()
                     .id(("task-delete", task_id))
@@ -1376,11 +1378,9 @@ impl Render for TaskManagerApp {
             .flex()
             .flex_col()
             .gap(px(12.0))
-            .child(
-                TopNavBar::new("Refractor Task Manager").subtitle(
-                    "Optical Glass Productivity • 13 Material Archetypes • 9 GPU FX Overlays",
-                ),
-            )
+            .child(TopNavBar::new("Refractor Task Manager").subtitle(
+                "Optical Glass Productivity • 13 Material Archetypes • 9 GPU FX Overlays",
+            ))
             .child(
                 div()
                     .flex()

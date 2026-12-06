@@ -174,9 +174,10 @@ fn resolve_border_color(theme: &PrismTheme, variant: SurfaceVariant, is_dark: bo
             color_str_to_hsla(&theme.fx.window_border, RgbColor::new(64, 64, 64))
         }
         _ => match variant {
-            SurfaceVariant::PrimaryButton => {
-                rgb_to_hsla(theme.palette.primary.dark_rgb, if is_dark { 0.35 } else { 0.0 })
-            }
+            SurfaceVariant::PrimaryButton => rgb_to_hsla(
+                theme.palette.primary.dark_rgb,
+                if is_dark { 0.35 } else { 0.0 },
+            ),
             SurfaceVariant::CobaltButton => rgb_to_hsla(theme.palette.info.rgb, 0.35),
             SurfaceVariant::Emerald => rgb_to_hsla(RgbColor::new(255, 255, 255), 0.80),
             SurfaceVariant::Thumb => rgb_to_hsla(RgbColor::new(255, 255, 255), 0.94),
@@ -246,14 +247,20 @@ fn apply_material_fill(el: Div, theme: &PrismTheme, variant: SurfaceVariant, is_
         SurfaceVariant::PrimaryButton => {
             // Exact `refractor.css` .prism-btn-primary midpoint calibration:
             // #c94114 (0%) -> #e75c24 (52%) -> #f59c28 (100%)
-            let top_rgb = lerp_rgb(theme.palette.primary.dark_rgb, theme.palette.primary.rgb, 0.35);
-            let bot_rgb = lerp_rgb(theme.palette.primary.rgb, theme.palette.primary.light_rgb, 0.72);
+            let top_rgb = lerp_rgb(
+                theme.palette.primary.dark_rgb,
+                theme.palette.primary.rgb,
+                0.35,
+            );
+            let bot_rgb = lerp_rgb(
+                theme.palette.primary.rgb,
+                theme.palette.primary.light_rgb,
+                0.72,
+            );
             let (angle, top, bottom) = match theme.material {
-                ThemeMaterial::Glass => (
-                    180.0,
-                    rgb_to_hsla(top_rgb, 1.0),
-                    rgb_to_hsla(bot_rgb, 1.0),
-                ),
+                ThemeMaterial::Glass => {
+                    (180.0, rgb_to_hsla(top_rgb, 1.0), rgb_to_hsla(bot_rgb, 1.0))
+                }
                 ThemeMaterial::Chrome | ThemeMaterial::Resin => (
                     135.0,
                     rgb_to_hsla(bot_rgb, 0.98),
@@ -284,7 +291,11 @@ fn apply_material_fill(el: Div, theme: &PrismTheme, variant: SurfaceVariant, is_
         SurfaceVariant::Emerald => {
             // Exact `refractor.css` .prism-emerald:
             // linear-gradient(145deg, success-dark 0%, success-main 54%, success-light 100%)
-            let bot_rgb = lerp_rgb(theme.palette.success.rgb, theme.palette.success.light_rgb, 0.55);
+            let bot_rgb = lerp_rgb(
+                theme.palette.success.rgb,
+                theme.palette.success.light_rgb,
+                0.55,
+            );
             el.bg(linear_gradient(
                 145.0,
                 linear_color_stop(rgb_to_hsla(theme.palette.success.dark_rgb, 1.0), 0.0),
@@ -309,7 +320,11 @@ fn apply_material_fill(el: Div, theme: &PrismTheme, variant: SurfaceVariant, is_
                 // Exact `.prism-btn-secondary`: rgba(232,241,252,0.9) -> rgba(206,226,246,0.8) -> rgba(secondary_light,0.34)
                 let top = rgb_to_hsla(RgbColor::new(240, 246, 253), 0.94);
                 let bottom = rgb_to_hsla(
-                    lerp_rgb(RgbColor::new(206, 226, 246), theme.palette.secondary.light_rgb, 0.35),
+                    lerp_rgb(
+                        RgbColor::new(206, 226, 246),
+                        theme.palette.secondary.light_rgb,
+                        0.35,
+                    ),
                     0.82,
                 );
                 el.bg(linear_gradient(
@@ -665,7 +680,10 @@ fn attach_concentric_fx_canvas(
                         bounds.origin.x + px(ring_inset),
                         bounds.origin.y + px(ring_inset),
                     ),
-                    size(px((w - ring_inset * 2.0).max(0.0)), px((h - ring_inset * 2.0).max(0.0))),
+                    size(
+                        px((w - ring_inset * 2.0).max(0.0)),
+                        px((h - ring_inset * 2.0).max(0.0)),
+                    ),
                 );
                 let ring_r = (effective_r - ring_inset).max(0.0);
                 window.paint_quad(quad(
@@ -768,7 +786,10 @@ fn attach_concentric_fx_canvas(
                             Corners::all(px(inner_r)),
                             transparent,
                             Edges::all(px(1.5)),
-                            rgb_to_hsla(RgbColor::new(255, 238, 220), (0.54 * spec).clamp(0.0, 0.64)),
+                            rgb_to_hsla(
+                                RgbColor::new(255, 238, 220),
+                                (0.54 * spec).clamp(0.0, 0.64),
+                            ),
                             BorderStyle::Solid,
                         ));
                     }
@@ -948,8 +969,20 @@ fn attach_concentric_fx_canvas(
                             Corners::all(px(inner_r)),
                             linear_gradient(
                                 110.0,
-                                linear_color_stop(Hsla { a: 0.0, ..caustic_tint }, 0.45),
-                                linear_color_stop(Hsla { a: cyan_alpha, ..caustic_tint }, 0.94),
+                                linear_color_stop(
+                                    Hsla {
+                                        a: 0.0,
+                                        ..caustic_tint
+                                    },
+                                    0.45,
+                                ),
+                                linear_color_stop(
+                                    Hsla {
+                                        a: cyan_alpha,
+                                        ..caustic_tint
+                                    },
+                                    0.94,
+                                ),
                             ),
                             Edges::default(),
                             transparent,
@@ -961,10 +994,7 @@ fn attach_concentric_fx_canvas(
                                 Corners::all(px(inner_r)),
                                 linear_gradient(
                                     135.0,
-                                    linear_color_stop(
-                                        rgb_to_hsla(warning_rgb, 0.0),
-                                        0.72,
-                                    ),
+                                    linear_color_stop(rgb_to_hsla(warning_rgb, 0.0), 0.72),
                                     linear_color_stop(
                                         rgb_to_hsla(warning_rgb, (0.20 * caustic).clamp(0.0, 0.28)),
                                         1.0,

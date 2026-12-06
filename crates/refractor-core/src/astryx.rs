@@ -215,11 +215,29 @@ pub enum ComponentCategory {
     GradientAiGlowFx,
     ShaderOpticalFx,
     LoadersSkeletonsTransitions,
+    MotionGesturesScroll,
+    AnimatedMediaMotionTooling,
+    OpticalMaterialA11yComposition,
+    PropertySheetsDialogs,
+    PropertyInspectorsEditors,
+    VisualFormDesigners,
+    IdeBuildDebugging,
+    ObservabilityMetricDashboards,
+    LogManagementApmIncidents,
+    VisualPageBuilderSections,
+    SiteStylesPublishingSeo,
+    InfiniteCanvasSpatialPrimitives,
+    SpatialOrganizationMultiplayer,
+    DynamicToolContextualBars,
+    ColorHueSaturationTonal,
+    SelectionVectorMasking,
+    DiagrammingShapesContainers,
+    FrameAnimationHistoryAutomation,
 }
 
 impl ComponentCategory {
-    /// All 58 categories in canonical catalog order.
-    pub const ALL: [Self; 58] = [
+    /// All 76 categories in canonical catalog order (`refractor-ui` v1.63.0).
+    pub const ALL: [Self; 76] = [
         Self::ButtonsActions,
         Self::FormInputsSelection,
         Self::Navigation,
@@ -278,6 +296,24 @@ impl ComponentCategory {
         Self::GradientAiGlowFx,
         Self::ShaderOpticalFx,
         Self::LoadersSkeletonsTransitions,
+        Self::MotionGesturesScroll,
+        Self::AnimatedMediaMotionTooling,
+        Self::OpticalMaterialA11yComposition,
+        Self::PropertySheetsDialogs,
+        Self::PropertyInspectorsEditors,
+        Self::VisualFormDesigners,
+        Self::IdeBuildDebugging,
+        Self::ObservabilityMetricDashboards,
+        Self::LogManagementApmIncidents,
+        Self::VisualPageBuilderSections,
+        Self::SiteStylesPublishingSeo,
+        Self::InfiniteCanvasSpatialPrimitives,
+        Self::SpatialOrganizationMultiplayer,
+        Self::DynamicToolContextualBars,
+        Self::ColorHueSaturationTonal,
+        Self::SelectionVectorMasking,
+        Self::DiagrammingShapesContainers,
+        Self::FrameAnimationHistoryAutomation,
     ];
 
     pub const fn label(self) -> &'static str {
@@ -340,6 +376,26 @@ impl ComponentCategory {
             Self::GradientAiGlowFx => "Dynamic Gradient & AI-Glow FX",
             Self::ShaderOpticalFx => "Shader & Optical FX",
             Self::LoadersSkeletonsTransitions => "Loaders, Skeletons & Data Transitions",
+            Self::MotionGesturesScroll => "Motion, Gestures & Scroll",
+            Self::AnimatedMediaMotionTooling => "Animated Media & Motion Tooling",
+            Self::OpticalMaterialA11yComposition => "Optical Material, A11y & Composition",
+            Self::PropertySheetsDialogs => "Property Sheets & Classic Configuration Dialogs",
+            Self::PropertyInspectorsEditors => "Property Inspectors & Type Editors",
+            Self::VisualFormDesigners => "Visual Form Designers & Component Configuration",
+            Self::IdeBuildDebugging => "IDE Build, Environment & Debugging Panels",
+            Self::ObservabilityMetricDashboards => "Observability & Metric Dashboards",
+            Self::LogManagementApmIncidents => "Log Management, APM & Incident Ops",
+            Self::VisualPageBuilderSections => "Visual Page Builder & Section Blocks",
+            Self::SiteStylesPublishingSeo => "Site Styles, Publishing & SEO",
+            Self::InfiniteCanvasSpatialPrimitives => "Infinite Canvas & Spatial Primitives",
+            Self::SpatialOrganizationMultiplayer => {
+                "Spatial Organization & Multiplayer Facilitation"
+            }
+            Self::DynamicToolContextualBars => "Dynamic Tool & Contextual Configuration",
+            Self::ColorHueSaturationTonal => "Color, Hue, Saturation & Tonal Adjustment",
+            Self::SelectionVectorMasking => "Selection, Vector & Masking",
+            Self::DiagrammingShapesContainers => "Diagramming, Shapes & Smart Containers",
+            Self::FrameAnimationHistoryAutomation => "Frame Animation, History & Automation",
         }
     }
 }

@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Samsung Galaxy Z Fold7 Cover",
+    "widthPx": 344.0,
+    "heightPx": 882.0,
+    "platform": "Android",
+    "category": "Mobile"
+  },
+  {
+    "name": "Samsung Galaxy S25",
+    "widthPx": 360.0,
+    "heightPx": 780.0,
+    "platform": "Android",
+    "category": "Mobile"
+  },
+  {
+    "name": "iPhone Compact / SE",
+    "widthPx": 375.0,
+    "heightPx": 667.0,
+    "platform": "Ios",
+    "category": "Mobile"
+  },
+  {
+    "name": "iPhone 17 / 16",
+    "widthPx": 393.0,
+    "heightPx": 852.0,
+    "platform": "Ios",
+    "category": "Mobile"
+  },
+  {
+    "name": "iPhone 17 / 16 Pro",
+    "widthPx": 402.0,
+    "heightPx": 874.0,
+    "platform": "Ios",
+    "category": "Mobile"
+  },
+  {
+    "name": "Google Pixel 10 Pro",
+    "widthPx": 410.0,
+    "heightPx": 914.0,
+    "platform": "Android",
+    "category": "Mobile"
+  },
+  {
+    "name": "Google Pixel 10",
+    "widthPx": 412.0,
+    "heightPx": 924.0,
+    "platform": "Android",
+    "category": "Mobile"
+  },
+  {
+    "name": "iPhone 17 / 16 Pro Max",
+    "widthPx": 440.0,
+    "heightPx": 956.0,
+    "platform": "Ios",
+    "category": "Mobile"
+  },
+  {
+    "name": "Google Pixel 10 Pro XL",
+    "widthPx": 448.0,
+    "heightPx": 997.0,
+    "platform": "Android",
+    "category": "Mobile"
+  },
+  {
+    "name": "iPad Mini",
+    "widthPx": 744.0,
+    "heightPx": 1133.0,
+    "platform": "Ios",
+    "category": "Tablet"
+  },
+  {
+    "name": "iPad Air / Pro 11\"",
+    "widthPx": 820.0,
+    "heightPx": 1180.0,
+    "platform": "Ios",
+    "category": "Tablet"
+  },
+  {
+    "name": "iPad Pro 13\"",
+    "widthPx": 1024.0,
+    "heightPx": 1366.0,
+    "platform": "Ios",
+    "category": "Tablet"
+  },
+  {
+    "name": "Compact Laptop 13\"",
+    "widthPx": 1280.0,
+    "heightPx": 800.0,
+    "platform": "Desktop",
+    "category": "Desktop"
+  },
+  {
+    "name": "Desktop Standard",
+    "widthPx": 1440.0,
+    "heightPx": 900.0,
+    "platform": "Desktop",
+    "category": "Desktop"
+  },
+  {
+    "name": "Desktop Full HD / Ultrawide",
+    "widthPx": 1920.0,
+    "heightPx": 1080.0,
+    "platform": "Desktop",
+    "category": "Desktop"
+  }
+]

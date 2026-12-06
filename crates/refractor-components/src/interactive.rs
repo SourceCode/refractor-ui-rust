@@ -53,7 +53,8 @@ impl CommandPaletteState {
         match event.action {
             KeyAction::Escape => self.open = false,
             KeyAction::ArrowDown | KeyAction::ArrowUp | KeyAction::Home | KeyAction::End => {
-                self.active_index = roving_next_index(self.active_index, matches.len(), event.action);
+                self.active_index =
+                    roving_next_index(self.active_index, matches.len(), event.action);
             }
             KeyAction::Enter => {
                 if let Some((cmd, _)) = matches.get(self.active_index) {

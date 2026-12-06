@@ -156,29 +156,24 @@ impl RenderOnce for OpticalBackdrop {
             fx = fx.opacity(ov);
         }
 
-        let mut stage = div()
-            .relative()
-            .size_full()
-            .overflow_hidden()
-            .bg(linear_gradient(
-                148.0,
-                linear_color_stop(start, 0.0),
-                linear_color_stop(end, 1.0),
-            ))
-            // Soft top-left studio skylight wash
-            .child(
-                div()
-                    .absolute()
-                    .top_0()
-                    .left_0()
-                    .right_0()
-                    .h(px(340.0))
-                    .bg(linear_gradient(
+        let mut stage =
+            div()
+                .relative()
+                .size_full()
+                .overflow_hidden()
+                .bg(linear_gradient(
+                    148.0,
+                    linear_color_stop(start, 0.0),
+                    linear_color_stop(end, 1.0),
+                ))
+                // Soft top-left studio skylight wash
+                .child(div().absolute().top_0().left_0().right_0().h(px(340.0)).bg(
+                    linear_gradient(
                         165.0,
                         linear_color_stop(studio_wash, 0.0),
                         linear_color_stop(rgb_to_hsla(RgbColor::new(255, 255, 255), 0.0), 1.0),
-                    )),
-            );
+                    ),
+                ));
 
         // Ambient caustic light pools that illuminate frosted glass slabs from behind
         if bloom_scale > 0.05 {

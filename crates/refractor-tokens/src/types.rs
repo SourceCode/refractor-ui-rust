@@ -123,7 +123,10 @@ impl ThemeMaterial {
     }
 
     pub const fn is_sharp(self) -> bool {
-        matches!(self, Self::Bevel | Self::Brutalist | Self::Crt | Self::Pixel)
+        matches!(
+            self,
+            Self::Bevel | Self::Brutalist | Self::Crt | Self::Pixel
+        )
     }
 
     pub const fn default_blur_px(self) -> f32 {
@@ -498,6 +501,146 @@ pub struct DefinedPrismTheme {
     pub options: PrismThemeOptions,
     pub tokens: BTreeMap<String, ThemeTokenValue>,
     pub components: BTreeMap<String, ComponentStyleOverride>,
+}
+
+/// Standardized physical optical glass material grades (`refractor-ui` v1.54.0 — `REF-5402`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum OpticalMaterialTier {
+    /// Ultra-thin frosted wafer (subtle blur, low refraction, compact chrome/toolbars).
+    Wafer,
+    /// Balanced standard optical lens (cards, inputs, panels).
+    #[default]
+    Lens,
+    /// Thick refractive prism slab (hero overlays, modals, high dispersion).
+    Prism,
+}
+
+impl OpticalMaterialTier {
+    pub const ALL: [Self; 3] = [Self::Wafer, Self::Lens, Self::Prism];
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Wafer => "wafer",
+            Self::Lens => "lens",
+            Self::Prism => "prism",
+        }
+    }
+
+    pub const fn preset(self) -> OpticalMaterialPreset {
+        match self {
+            Self::Wafer => OpticalMaterialPreset {
+                tier: Self::Wafer,
+                ior: 1.12,
+                blur_px: 8.0,
+                thickness_px: 1.0,
+                dispersion_strength: 0.25,
+                surface_alpha: 0.72,
+            },
+            Self::Lens => OpticalMaterialPreset {
+                tier: Self::Lens,
+                ior: 1.38,
+                blur_px: 14.0,
+                thickness_px: 2.0,
+                dispersion_strength: 0.65,
+                surface_alpha: 0.82,
+            },
+            Self::Prism => OpticalMaterialPreset {
+                tier: Self::Prism,
+                ior: 1.54,
+                blur_px: 20.0,
+                thickness_px: 3.5,
+                dispersion_strength: 1.0,
+                surface_alpha: 0.88,
+            },
+        }
+    }
+}
+
+/// Physical optical constants for an [`OpticalMaterialTier`].
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct OpticalMaterialPreset {
+    pub tier: OpticalMaterialTier,
+    pub ior: f32,
+    pub blur_px: f32,
+    pub thickness_px: f32,
+    pub dispersion_strength: f32,
+    pub surface_alpha: f32,
+}
+
+/// Global density & ergonomic hit-target scale (`refractor-ui` v1.54.0 — `REF-5404`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ThemeDensityMode {
+    Compact,
+    #[default]
+    Comfortable,
+    Touch,
+}
+
+impl ThemeDensityMode {
+    pub const ALL: [Self; 3] = [Self::Compact, Self::Comfortable, Self::Touch];
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Compact => "compact",
+            Self::Comfortable => "comfortable",
+            Self::Touch => "touch",
+        }
+    }
+
+    pub const fn metrics(self) -> DensityMetrics {
+        match self {
+            Self::Compact => DensityMetrics {
+                spacing_scale: 0.82,
+                min_hit_target_px: 32.0,
+                radius_scale: 0.85,
+                border_width_px: 1.0,
+            },
+            Self::Comfortable => DensityMetrics {
+                spacing_scale: 1.0,
+                min_hit_target_px: 40.0,
+                radius_scale: 1.0,
+                border_width_px: 1.0,
+            },
+            Self::Touch => DensityMetrics {
+                spacing_scale: 1.2,
+                min_hit_target_px: 48.0,
+                radius_scale: 1.15,
+                border_width_px: 1.5,
+            },
+        }
+    }
+}
+
+/// Proportional layout and ergonomic hit-target constants for a [`ThemeDensityMode`].
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct DensityMetrics {
+    pub spacing_scale: f32,
+    pub min_hit_target_px: f32,
+    pub radius_scale: f32,
+    pub border_width_px: f32,
+}
+
+/// Motion reduction preference including Refractor's `Calm` mode (`refractor-ui` v1.53.0 — `REF-5315`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ReducedMotionMode {
+    /// Full spring physics and spatial transitions.
+    #[default]
+    Full,
+    /// Disables spatial translation/scale transforms while preserving subtle opacity fades.
+    Calm,
+    /// Disables all decorative animations immediately.
+    Reduced,
+}
+
+/// Global accessibility preferences (`refractor-ui` v1.55.0 — `REF-5501`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct A11yPreferences {
+    pub reduced_transparency: bool,
+    pub high_contrast: bool,
+    pub reduced_motion: ReducedMotionMode,
 }
 
 #[cfg(test)]

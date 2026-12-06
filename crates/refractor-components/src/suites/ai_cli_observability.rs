@@ -2,9 +2,7 @@
 //! AI Context & Memory, Multi-Agent Orchestration, CLI/Terminal & DevOps Observability
 //! (34 bespoke GPUI components).
 
-use gpui::{
-    App, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, px,
-};
+use gpui::{App, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, px};
 use refractor_core::{
     BaseProps, SurfaceVariant, active_theme, apply_component_override, color_str_to_hsla,
     optical_surface,
@@ -114,7 +112,10 @@ macro_rules! bespoke_ai_obs_widget {
                         &theme,
                         vec![
                             (SharedString::from("State"), self.value),
-                            (SharedString::from("Confidence"), SharedString::from("98.2%")),
+                            (
+                                SharedString::from("Confidence"),
+                                SharedString::from("98.2%"),
+                            ),
                         ],
                     )),
                     AiObsKind::TokenMeter => root
@@ -124,8 +125,10 @@ macro_rules! bespoke_ai_obs_widget {
                         .child(gpu_tracks_canvas(&theme, Vec::new(), None, 64.0))
                         .child(div().text_size(px(11.0)).text_color(fg).child(self.value)),
                     AiObsKind::TerminalBlock => {
-                        let bg = color_str_to_hsla(&theme.editor.background, RgbColor::new(15, 23, 42));
-                        let code_fg = color_str_to_hsla(&theme.editor.text, RgbColor::new(226, 232, 240));
+                        let bg =
+                            color_str_to_hsla(&theme.editor.background, RgbColor::new(15, 23, 42));
+                        let code_fg =
+                            color_str_to_hsla(&theme.editor.text, RgbColor::new(226, 232, 240));
                         root.child(
                             optical_surface(&theme, SurfaceVariant::Well)
                                 .bg(bg)
@@ -168,47 +171,251 @@ macro_rules! bespoke_ai_obs_widget {
 }
 
 // AI & Conversational Interfaces (5)
-bespoke_ai_obs_widget!(CitationChip, "Citation Chip", "Source", "[1] ADR-0003 §2.1", AgentCard);
-bespoke_ai_obs_widget!(PromptComposer, "Prompt Composer", "Ctrl+Enter", "Ask Refractor agent...", ApprovalGate);
-bespoke_ai_obs_widget!(ResponseActionBar, "Response Action Bar", "Actions", "Copy • Retry • Branch", ApprovalGate);
-bespoke_ai_obs_widget!(SplitArtifactCanvas, "Split Artifact Canvas", "Artifact", "Live Rust Preview", TerminalBlock);
-bespoke_ai_obs_widget!(ThinkingAccordion, "Thinking Accordion", "Reasoning", "Verified 314 components in 1.2s", AgentCard);
+bespoke_ai_obs_widget!(
+    CitationChip,
+    "Citation Chip",
+    "Source",
+    "[1] ADR-0003 §2.1",
+    AgentCard
+);
+bespoke_ai_obs_widget!(
+    PromptComposer,
+    "Prompt Composer",
+    "Ctrl+Enter",
+    "Ask Refractor agent...",
+    ApprovalGate
+);
+bespoke_ai_obs_widget!(
+    ResponseActionBar,
+    "Response Action Bar",
+    "Actions",
+    "Copy • Retry • Branch",
+    ApprovalGate
+);
+bespoke_ai_obs_widget!(
+    SplitArtifactCanvas,
+    "Split Artifact Canvas",
+    "Artifact",
+    "Live Rust Preview",
+    TerminalBlock
+);
+bespoke_ai_obs_widget!(
+    ThinkingAccordion,
+    "Thinking Accordion",
+    "Reasoning",
+    "Verified 314 components in 1.2s",
+    AgentCard
+);
 
 // AI Agent Execution & Control (7)
-bespoke_ai_obs_widget!(AgentControlBar, "Agent Control Bar", "Running", "Pause • Step • Stop", ApprovalGate);
-bespoke_ai_obs_widget!(AgentPlanList, "Agent Plan List", "7/7 Done", "All domain suites verified", AgentCard);
-bespoke_ai_obs_widget!(ApprovalGateCard, "Approval Gate Card", "Gate", "Allow cargo publish --dry-run?", ApprovalGate);
-bespoke_ai_obs_widget!(CheckpointRollbackStrip, "Checkpoint Rollback Strip", "Git", "cp-04 • v2.0.0-rc1", StatusStrip);
-bespoke_ai_obs_widget!(InlineDiffReviewer, "Inline Diff Reviewer", "+42 -8", "crates/refractor-core/src/optical.rs", TerminalBlock);
-bespoke_ai_obs_widget!(RecoveryRoutingCard, "Recovery Routing Card", "Fallback", "Auto-retry with strict diagnostics", AgentCard);
-bespoke_ai_obs_widget!(ToolCallCard, "Tool Call Card", "MCP", "pinnacle_create_ticket -> 200 OK", TerminalBlock);
+bespoke_ai_obs_widget!(
+    AgentControlBar,
+    "Agent Control Bar",
+    "Running",
+    "Pause • Step • Stop",
+    ApprovalGate
+);
+bespoke_ai_obs_widget!(
+    AgentPlanList,
+    "Agent Plan List",
+    "7/7 Done",
+    "All domain suites verified",
+    AgentCard
+);
+bespoke_ai_obs_widget!(
+    ApprovalGateCard,
+    "Approval Gate Card",
+    "Gate",
+    "Allow cargo publish --dry-run?",
+    ApprovalGate
+);
+bespoke_ai_obs_widget!(
+    CheckpointRollbackStrip,
+    "Checkpoint Rollback Strip",
+    "Git",
+    "cp-04 • v2.0.0-rc1",
+    StatusStrip
+);
+bespoke_ai_obs_widget!(
+    InlineDiffReviewer,
+    "Inline Diff Reviewer",
+    "+42 -8",
+    "crates/refractor-core/src/optical.rs",
+    TerminalBlock
+);
+bespoke_ai_obs_widget!(
+    RecoveryRoutingCard,
+    "Recovery Routing Card",
+    "Fallback",
+    "Auto-retry with strict diagnostics",
+    AgentCard
+);
+bespoke_ai_obs_widget!(
+    ToolCallCard,
+    "Tool Call Card",
+    "MCP",
+    "pinnacle_create_ticket -> 200 OK",
+    TerminalBlock
+);
 
 // AI Context, Memory & Configuration (6)
-bespoke_ai_obs_widget!(AttachedContextBar, "Attached Context Bar", "4 Files", "Cargo.toml • ADR-0001..0006", ApprovalGate);
-bespoke_ai_obs_widget!(ConfidenceIndicator, "Confidence Indicator", "Score", "98.6% Grounded", TokenMeter);
-bespoke_ai_obs_widget!(ConnectedToolsDrawer, "Connected Tools Drawer", "MCP", "ai-memory • pinnacle • cargo", AgentCard);
-bespoke_ai_obs_widget!(ContextTokenMeter, "Context Token Meter", "Tokens", "42,800 / 128,000 tokens", TokenMeter);
-bespoke_ai_obs_widget!(MemoryPersonaInspector, "Memory & Persona Inspector", "Memory", "Principal Rust Architect", AgentCard);
-bespoke_ai_obs_widget!(ModelParameterSwitcher, "Model Parameter Switcher", "Config", "temp=0.2 • top_p=0.95", AgentCard);
+bespoke_ai_obs_widget!(
+    AttachedContextBar,
+    "Attached Context Bar",
+    "4 Files",
+    "Cargo.toml • ADR-0001..0006",
+    ApprovalGate
+);
+bespoke_ai_obs_widget!(
+    ConfidenceIndicator,
+    "Confidence Indicator",
+    "Score",
+    "98.6% Grounded",
+    TokenMeter
+);
+bespoke_ai_obs_widget!(
+    ConnectedToolsDrawer,
+    "Connected Tools Drawer",
+    "MCP",
+    "ai-memory • pinnacle • cargo",
+    AgentCard
+);
+bespoke_ai_obs_widget!(
+    ContextTokenMeter,
+    "Context Token Meter",
+    "Tokens",
+    "42,800 / 128,000 tokens",
+    TokenMeter
+);
+bespoke_ai_obs_widget!(
+    MemoryPersonaInspector,
+    "Memory & Persona Inspector",
+    "Memory",
+    "Principal Rust Architect",
+    AgentCard
+);
+bespoke_ai_obs_widget!(
+    ModelParameterSwitcher,
+    "Model Parameter Switcher",
+    "Config",
+    "temp=0.2 • top_p=0.95",
+    AgentCard
+);
 
 // Multi-Agent & Orchestration (4)
-bespoke_ai_obs_widget!(AgentExecutionTrace, "Agent Execution Trace", "Spans", "6 spans • 142ms total", TraceWaterfall);
-bespoke_ai_obs_widget!(AgentRosterRail, "Agent Roster Rail", "3 Active", "Architect • Coder • Reviewer", Topology);
-bespoke_ai_obs_widget!(HandoffDivider, "Handoff Divider", "Handoff", "Architect → Rust Synthesizer", AgentCard);
-bespoke_ai_obs_widget!(ParallelComparisonView, "Parallel Comparison View", "A / B", "Variant A vs Variant B", ApprovalGate);
+bespoke_ai_obs_widget!(
+    AgentExecutionTrace,
+    "Agent Execution Trace",
+    "Spans",
+    "6 spans • 142ms total",
+    TraceWaterfall
+);
+bespoke_ai_obs_widget!(
+    AgentRosterRail,
+    "Agent Roster Rail",
+    "3 Active",
+    "Architect • Coder • Reviewer",
+    Topology
+);
+bespoke_ai_obs_widget!(
+    HandoffDivider,
+    "Handoff Divider",
+    "Handoff",
+    "Architect → Rust Synthesizer",
+    AgentCard
+);
+bespoke_ai_obs_widget!(
+    ParallelComparisonView,
+    "Parallel Comparison View",
+    "A / B",
+    "Variant A vs Variant B",
+    ApprovalGate
+);
 
 // CLI & Terminal Surfaces (6)
-bespoke_ai_obs_widget!(CommandInputBar, "Command Input Bar", "Shell", "$ cargo test --workspace", TerminalBlock);
-bespoke_ai_obs_widget!(CopyableCommandBlock, "Copyable Command Block", "Copy", "cargo run -p refractor-cli -- theme list", TerminalBlock);
-bespoke_ai_obs_widget!(LiveLogStreamer, "Live Log Streamer", "INFO", "[20:54:01] 39/39 tests passed", TerminalBlock);
-bespoke_ai_obs_widget!(ProcessStatusPill, "Process Status Pill", "PID 4820", "Running • 0.8% CPU", TokenMeter);
-bespoke_ai_obs_widget!(StructuredOutputViewer, "Structured Output Viewer", "JSON", "{ \"components\": 314, \"themes\": 67 }", TerminalBlock);
-bespoke_ai_obs_widget!(TerminalMultiplexer, "Terminal Multiplexer", "2 Panes", "Pane 1: cargo watch • Pane 2: git", TerminalBlock);
+bespoke_ai_obs_widget!(
+    CommandInputBar,
+    "Command Input Bar",
+    "Shell",
+    "$ cargo test --workspace",
+    TerminalBlock
+);
+bespoke_ai_obs_widget!(
+    CopyableCommandBlock,
+    "Copyable Command Block",
+    "Copy",
+    "cargo run -p refractor-cli -- theme list",
+    TerminalBlock
+);
+bespoke_ai_obs_widget!(
+    LiveLogStreamer,
+    "Live Log Streamer",
+    "INFO",
+    "[20:54:01] 39/39 tests passed",
+    TerminalBlock
+);
+bespoke_ai_obs_widget!(
+    ProcessStatusPill,
+    "Process Status Pill",
+    "PID 4820",
+    "Running • 0.8% CPU",
+    TokenMeter
+);
+bespoke_ai_obs_widget!(
+    StructuredOutputViewer,
+    "Structured Output Viewer",
+    "JSON",
+    "{ \"components\": 314, \"themes\": 67 }",
+    TerminalBlock
+);
+bespoke_ai_obs_widget!(
+    TerminalMultiplexer,
+    "Terminal Multiplexer",
+    "2 Panes",
+    "Pane 1: cargo watch • Pane 2: git",
+    TerminalBlock
+);
 
 // System, DevOps & Observability Widgets (6)
-bespoke_ai_obs_widget!(AnomalyForecastChart, "Anomaly Forecast Chart", "ML Ops", "0 anomalies in last 24h", StatusStrip);
-bespoke_ai_obs_widget!(CapacityAllocationStrip, "Capacity Allocation Strip", "Cluster", "CPU 64% • RAM 48% • GPU 22%", TokenMeter);
-bespoke_ai_obs_widget!(DistributedTraceWaterfall, "Distributed Trace Waterfall", "OTel", "POST /render 11.4ms", TraceWaterfall);
-bespoke_ai_obs_widget!(FlameGraphChart, "Flame Graph Chart", "Profiler", "optical_surface 1.2% self", TraceWaterfall);
-bespoke_ai_obs_widget!(ServiceTopologyMap, "Service Topology Map", "Mesh", "4 services • 0 errors", Topology);
-bespoke_ai_obs_widget!(UptimeStatusBar, "Uptime Status Bar", "99.99%", "90-Day SLA Operational", StatusStrip);
+bespoke_ai_obs_widget!(
+    AnomalyForecastChart,
+    "Anomaly Forecast Chart",
+    "ML Ops",
+    "0 anomalies in last 24h",
+    StatusStrip
+);
+bespoke_ai_obs_widget!(
+    CapacityAllocationStrip,
+    "Capacity Allocation Strip",
+    "Cluster",
+    "CPU 64% • RAM 48% • GPU 22%",
+    TokenMeter
+);
+bespoke_ai_obs_widget!(
+    DistributedTraceWaterfall,
+    "Distributed Trace Waterfall",
+    "OTel",
+    "POST /render 11.4ms",
+    TraceWaterfall
+);
+bespoke_ai_obs_widget!(
+    FlameGraphChart,
+    "Flame Graph Chart",
+    "Profiler",
+    "optical_surface 1.2% self",
+    TraceWaterfall
+);
+bespoke_ai_obs_widget!(
+    ServiceTopologyMap,
+    "Service Topology Map",
+    "Mesh",
+    "4 services • 0 errors",
+    Topology
+);
+bespoke_ai_obs_widget!(
+    UptimeStatusBar,
+    "Uptime Status Bar",
+    "99.99%",
+    "90-Day SLA Operational",
+    StatusStrip
+);

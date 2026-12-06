@@ -36,7 +36,8 @@ impl RenderOnce for TopNavBar {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
         let primary_fg = color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(21, 30, 44));
-        let muted_fg = color_str_to_hsla(&theme.palette.text.secondary, RgbColor::new(100, 116, 139));
+        let muted_fg =
+            color_str_to_hsla(&theme.palette.text.secondary, RgbColor::new(100, 116, 139));
         let mut bar = optical_surface(&theme, SurfaceVariant::Chrome)
             .h(px(52.0))
             .px(px(20.0))
@@ -44,7 +45,12 @@ impl RenderOnce for TopNavBar {
             .flex_row()
             .items_center()
             .justify_between()
-            .child(div().text_size(px(16.0)).text_color(primary_fg).child(self.brand));
+            .child(
+                div()
+                    .text_size(px(16.0))
+                    .text_color(primary_fg)
+                    .child(self.brand),
+            );
         if let Some(sub) = self.subtitle {
             bar = bar.child(div().text_size(px(12.0)).text_color(muted_fg).child(sub));
         }
@@ -77,9 +83,11 @@ impl RenderOnce for PrismTabs {
         let inactive_fg =
             color_str_to_hsla(&theme.palette.text.secondary, RgbColor::new(71, 85, 105));
         let mut row = optical_surface(&theme, SurfaceVariant::Crystal)
+            .max_w_full()
             .rounded(px(9999.0))
             .flex()
             .flex_row()
+            .flex_wrap()
             .items_center()
             .gap(px(4.0))
             .p(px(4.0));
@@ -135,11 +143,13 @@ impl RenderOnce for Breadcrumbs {
         let slash_fg = rgb_to_hsla(RgbColor::new(148, 163, 184), 1.0);
         let len = self.segments.len();
         let mut row = optical_surface(&theme, SurfaceVariant::Crystal)
+            .max_w_full()
             .rounded(px(9999.0))
             .px(px(16.0))
             .py(px(8.0))
             .flex()
             .flex_row()
+            .flex_wrap()
             .items_center()
             .gap(px(8.0));
         for (idx, seg) in self.segments.into_iter().enumerate() {
@@ -182,18 +192,24 @@ impl Stepper {
 }
 
 impl RenderOnce for Stepper {
-    fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
+        let is_mobile = refractor_core::Breakpoint::from_window(window).is_mobile();
         let primary_fg = color_str_to_hsla(&theme.palette.text.primary, RgbColor::new(15, 23, 42));
         let muted_fg = color_str_to_hsla(&theme.palette.text.secondary, RgbColor::new(71, 85, 105));
         let total = self.steps.len();
-        let mut row = div()
-            .w_full()
-            .flex()
-            .flex_row()
-            .items_center()
-            .justify_between()
-            .gap(px(8.0));
+        let mut row = if is_mobile {
+            div().w_full().min_w_0().flex().flex_col().gap(px(10.0))
+        } else {
+            div()
+                .w_full()
+                .min_w_0()
+                .flex()
+                .flex_row()
+                .items_center()
+                .justify_between()
+                .gap(px(8.0))
+        };
         for (idx, step) in self.steps.into_iter().enumerate() {
             let completed = idx < self.current;
             let is_current = idx == self.current;
@@ -345,7 +361,11 @@ pub struct SidebarDrawer {
 }
 
 impl SidebarDrawer {
-    pub fn new(title: impl Into<SharedString>, items: Vec<SharedString>, active_index: usize) -> Self {
+    pub fn new(
+        title: impl Into<SharedString>,
+        items: Vec<SharedString>,
+        active_index: usize,
+    ) -> Self {
         Self {
             title: title.into(),
             items,
@@ -366,15 +386,22 @@ impl RenderOnce for SidebarDrawer {
             .flex()
             .flex_col()
             .gap(px(6.0))
-            .child(div().text_size(px(12.0)).text_color(muted).child(self.title));
+            .child(
+                div()
+                    .text_size(px(12.0))
+                    .text_color(muted)
+                    .child(self.title),
+            );
 
         for (idx, item) in self.items.into_iter().enumerate() {
             let active = idx == self.active_index;
             let row = if active {
-                optical_surface(&theme, SurfaceVariant::PrimaryButton).text_color(color_str_to_hsla(
-                    &theme.palette.primary.contrast_text,
-                    RgbColor::new(255, 255, 255),
-                ))
+                optical_surface(&theme, SurfaceVariant::PrimaryButton).text_color(
+                    color_str_to_hsla(
+                        &theme.palette.primary.contrast_text,
+                        RgbColor::new(255, 255, 255),
+                    ),
+                )
             } else {
                 div().text_color(fg)
             };

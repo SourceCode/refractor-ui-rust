@@ -11,20 +11,19 @@
 use std::env;
 
 use gpui::{
-    AnyElement, Context, InteractiveElement, IntoElement, ParentElement, StatefulInteractiveElement,
-    Styled, Window, div, px,
+    AnyElement, Context, InteractiveElement, IntoElement, ParentElement,
+    StatefulInteractiveElement, Styled, Window, div, px,
 };
 use refractor_components::{
     AcousticActivityBar, AdvancedDataGrid, AiFocusRing, AiOrbState, AiThinkingOrb,
-    ApprovalGateCard, ButtonSize, CandlestickOhlcChart, CodeEditor, ColorPicker,
-    ContextTokenMeter, ControlCenterGrid, DigitalLedReadout, DistributedTraceWaterfall,
-    DualPaneCommander, EnergyRibbonState, FileTransferQueue, HolographicFoilSheen, MatrixHeatmap,
-    MultiTrackTimeline, OpticalMaterialInspector, ParametricEqGraph, PasswordStrengthMeter,
-    PipelinePulseLoader, PrimaryButton, PrismaticCursorHalo, RadialGauge, RatingControl,
-    RefractiveLensContainer, RotaryDial, ScatterBubblePlot, SecondaryButton,
-    SegmentedGlassProgress, StatefulEnergyRibbon, StepSequencerMatrix, ThermostatDial,
-    ThreeWayColorWheels, TopNavBar, UptimeStatusBar, VuPeakLevelMeter, WindowTitlebar,
-    WorkspaceStatusBar,
+    ApprovalGateCard, ButtonSize, CandlestickOhlcChart, CodeEditor, ColorPicker, ContextTokenMeter,
+    ControlCenterGrid, DigitalLedReadout, DistributedTraceWaterfall, DualPaneCommander,
+    EnergyRibbonState, FileTransferQueue, HolographicFoilSheen, MatrixHeatmap, MultiTrackTimeline,
+    OpticalMaterialInspector, ParametricEqGraph, PasswordStrengthMeter, PipelinePulseLoader,
+    PrimaryButton, PrismaticCursorHalo, RadialGauge, RatingControl, RefractiveLensContainer,
+    RotaryDial, ScatterBubblePlot, SecondaryButton, SegmentedGlassProgress, StatefulEnergyRibbon,
+    StepSequencerMatrix, ThermostatDial, ThreeWayColorWheels, TopNavBar, UptimeStatusBar,
+    VuPeakLevelMeter, WindowTitlebar, WorkspaceStatusBar,
 };
 use refractor_core::{AppHost, OpticalBackdrop, RefractorApp, Task, run_app};
 use refractor_themes::resolve_theme_by_id;
@@ -95,9 +94,13 @@ impl RefractorApp for StudioShowcase {
         for (idx, (id, label)) in presets.iter().enumerate() {
             let active = self.theme_id == *id;
             let btn = if active {
-                PrimaryButton::new(*label).size(ButtonSize::Sm).into_any_element()
+                PrimaryButton::new(*label)
+                    .size(ButtonSize::Sm)
+                    .into_any_element()
             } else {
-                SecondaryButton::new(*label).size(ButtonSize::Sm).into_any_element()
+                SecondaryButton::new(*label)
+                    .size(ButtonSize::Sm)
+                    .into_any_element()
             };
             let target_id = *id;
             theme_row = theme_row.child(
@@ -124,7 +127,7 @@ impl RefractorApp for StudioShowcase {
                     .flex_col()
                     .gap(px(10.0))
                     .child(WindowTitlebar::new(format!(
-                        "Refractor UI for Rust — 339 Bespoke Native GPUI Components ({})",
+                        "Refractor UI for Rust — 491 Bespoke Native GPUI Components ({})",
                         theme.display_name
                     )))
                     .child(
@@ -135,7 +138,7 @@ impl RefractorApp for StudioShowcase {
                             .gap(px(10.0))
                             .child(
                                 TopNavBar::new("Refractor Studio Showcase")
-                                    .subtitle("All 10 Bespoke Domain Suites • 339 Native GPUI Components • GPUI 0.2.2"),
+                                    .subtitle("All 17 Bespoke Domain Suites • 491 Native GPUI Components • GPUI 0.2.2"),
                             )
                             .child(theme_row)
                             // Row 1: GPU-Canvas Charts (Suite 2)
@@ -244,7 +247,7 @@ impl RefractorApp for StudioShowcase {
                     theme.material.as_str(),
                     theme.fx.wallpaper_overlay.as_str()
                 ),
-                "Refractor UI v1.1.0 • 339 Bespoke Native GPUI Components",
+                "Refractor UI v1.3.0 • 491 Bespoke Native GPUI Components",
             ))
             .into_any_element()
     }

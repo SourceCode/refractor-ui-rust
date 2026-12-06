@@ -1,0 +1,547 @@
+{
+  "baseUrl": "http://127.0.0.1:56367/refractor-ui-rust/",
+  "timestamp": "2026-12-06T16:00:52.050104+00:00",
+  "browsersTested": [
+    "chromium",
+    "firefox"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "routeChecks": [
+    {
+      "route": "#overview",
+      "ok": true,
+      "overflow": false,
+      "h1": "Refractor UI for Rust Documentation",
+      "imgCount": 2,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#getting-started",
+      "ok": true,
+      "overflow": false,
+      "h1": "Getting Started with Refractor UI for Rust",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#components",
+      "ok": true,
+      "overflow": false,
+      "h1": "Component Gallery (491 Components)",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#component/PrimaryButton",
+      "ok": true,
+      "overflow": false,
+      "h1": "Primary Action Button (PrimaryButton)",
+      "imgCount": 2,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#component/AdvancedDataGrid",
+      "ok": true,
+      "overflow": false,
+      "h1": "Advanced Data Grid (AdvancedDataGrid)",
+      "imgCount": 2,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#component/RefractiveLensContainer",
+      "ok": true,
+      "overflow": false,
+      "h1": "Refractive Lens Container (RefractiveLensContainer)",
+      "imgCount": 2,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#suites",
+      "ok": true,
+      "overflow": false,
+      "h1": "Component Suites & Core Modules (23 Modules)",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#playground",
+      "ok": true,
+      "overflow": false,
+      "h1": "Component Playground",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#themes",
+      "ok": true,
+      "overflow": false,
+      "h1": "Complete Theme Catalog (67 Themes)",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#materials",
+      "ok": true,
+      "overflow": false,
+      "h1": "Material Archetypes (13 Materials)",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#effects",
+      "ok": true,
+      "overflow": false,
+      "h1": "Optical Shaders (10) & GPU FX Overlays (9)",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#tokens",
+      "ok": true,
+      "overflow": false,
+      "h1": "Design Tokens & WCAG 2.2 AA Derivation",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#layout",
+      "ok": true,
+      "overflow": false,
+      "h1": "Layout & Responsive UI Engine",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#architecture",
+      "ok": true,
+      "overflow": false,
+      "h1": "Application Architecture",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#window-management",
+      "ok": true,
+      "overflow": false,
+      "h1": "Window Management & Native Chrome",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#accessibility",
+      "ok": true,
+      "overflow": false,
+      "h1": "Accessibility",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#performance",
+      "ok": true,
+      "overflow": false,
+      "h1": "Performance & Resource Management",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#security",
+      "ok": true,
+      "overflow": false,
+      "h1": "Security Primitives (refractor-security)",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#cli",
+      "ok": true,
+      "overflow": false,
+      "h1": "CLI & Governance Reference",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#customization",
+      "ok": true,
+      "overflow": false,
+      "h1": "Customization & Swizzling",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#examples",
+      "ok": true,
+      "overflow": false,
+      "h1": "Examples & Native Showcase Applications",
+      "imgCount": 3,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#api",
+      "ok": true,
+      "overflow": false,
+      "h1": "Public Rust API Reference",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#platforms",
+      "ok": true,
+      "overflow": false,
+      "h1": "Platform Support & Troubleshooting",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#adrs",
+      "ok": true,
+      "overflow": false,
+      "h1": "Architecture Decision Records (ADR-0001..0006)",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    },
+    {
+      "route": "#releases",
+      "ok": true,
+      "overflow": false,
+      "h1": "Releases, Contributing & AI Agent Catalogs",
+      "imgCount": 0,
+      "brokenImgs": [],
+      "landmarks": {
+        "banner": true,
+        "main": true,
+        "nav": true,
+        "contentinfo": true
+      }
+    }
+  ],
+  "viewportChecks": [
+    {
+      "name": "mobile-320",
+      "width": 320,
+      "height": 568,
+      "kind": "mobile",
+      "ok": true,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "mobile-360",
+      "width": 360,
+      "height": 800,
+      "kind": "mobile",
+      "ok": true,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "mobile-375",
+      "width": 375,
+      "height": 667,
+      "kind": "mobile",
+      "ok": true,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "kind": "mobile",
+      "ok": true,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "mobile-430",
+      "width": 430,
+      "height": 932,
+      "kind": "mobile",
+      "ok": true,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "mobile-land-568",
+      "width": 568,
+      "height": 320,
+      "kind": "mobile",
+      "ok": true,
+      "scrollWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "mobile-land-844",
+      "width": 844,
+      "height": 390,
+      "kind": "mobile",
+      "ok": true,
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "kind": "tablet",
+      "ok": true,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "tablet-1024",
+      "width": 1024,
+      "height": 768,
+      "kind": "tablet",
+      "ok": true,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "kind": "desktop",
+      "ok": true,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "desktop-1440",
+      "width": 1440,
+      "height": 900,
+      "kind": "desktop",
+      "ok": true,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "desktop-1920",
+      "width": 1920,
+      "height": 1080,
+      "kind": "desktop",
+      "ok": true,
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "smallTargets": []
+    },
+    {
+      "name": "desktop-2560",
+      "width": 2560,
+      "height": 1440,
+      "kind": "desktop",
+      "ok": true,
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "overflow": false,
+      "smallTargets": []
+    }
+  ],
+  "themeChecks": [
+    {
+      "theme": "alabaster",
+      "applied": "alabaster",
+      "ok": true
+    },
+    {
+      "theme": "obsidian",
+      "applied": "obsidian",
+      "ok": true
+    },
+    {
+      "theme": "amethyst",
+      "applied": "amethyst",
+      "ok": true
+    },
+    {
+      "theme": "cyberpunk",
+      "applied": "cyberpunk",
+      "ok": true
+    },
+    {
+      "theme": "windows95",
+      "applied": "windows95",
+      "ok": true
+    }
+  ],
+  "searchCheck": {
+    "ok": true,
+    "firstHref": "#component/PrimaryButton",
+    "h1": "Primary Action Button (PrimaryButton)"
+  },
+  "performance": {
+    "wallLoadMs": 705.4,
+    "domContentLoadedMs": 79,
+    "loadEventMs": 101,
+    "fcpMs": 368
+  },
+  "passed": true,
+  "firefoxSmokeOk": true
+}

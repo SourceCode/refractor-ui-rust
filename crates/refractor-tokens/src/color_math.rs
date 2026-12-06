@@ -251,8 +251,8 @@ pub fn derive_palette_color(
         || darken_hex(&normalized_main, 0.22),
         |d| rgb_to_hex(parse_color_to_rgb(d, main_rgb)),
     );
-    let contrast = contrast_text
-        .map_or_else(|| accessible_contrast_text(&normalized_main), str::to_owned);
+    let contrast =
+        contrast_text.map_or_else(|| accessible_contrast_text(&normalized_main), str::to_owned);
 
     DerivedPaletteColor {
         main: normalized_main,
@@ -318,7 +318,11 @@ pub fn rgb_to_hsv(rgb: RgbColor) -> HsvColor {
         hue += 360.0;
     }
 
-    let sat = if max == 0.0 { 0.0 } else { (delta / max) * 100.0 };
+    let sat = if max == 0.0 {
+        0.0
+    } else {
+        (delta / max) * 100.0
+    };
     let val = max * 100.0;
 
     HsvColor {
@@ -342,14 +346,23 @@ mod tests {
 
     #[test]
     fn parses_hex_and_rgb_and_handles_invalid_inputs() {
-        assert_eq!(parse_color_to_rgb("#E75C24", DEFAULT_FALLBACK_RGB), RgbColor::new(231, 92, 36));
-        assert_eq!(parse_color_to_rgb("#0f8", DEFAULT_FALLBACK_RGB), RgbColor::new(0, 255, 136));
+        assert_eq!(
+            parse_color_to_rgb("#E75C24", DEFAULT_FALLBACK_RGB),
+            RgbColor::new(231, 92, 36)
+        );
+        assert_eq!(
+            parse_color_to_rgb("#0f8", DEFAULT_FALLBACK_RGB),
+            RgbColor::new(0, 255, 136)
+        );
         assert_eq!(
             parse_color_to_rgb("rgba(10, 20, 30, 0.5)", DEFAULT_FALLBACK_RGB),
             RgbColor::new(10, 20, 30)
         );
         // Adversarial malformed color falls back deterministically
-        assert_eq!(parse_color_to_rgb("not-a-color", RgbColor::new(1, 2, 3)), RgbColor::new(1, 2, 3));
+        assert_eq!(
+            parse_color_to_rgb("not-a-color", RgbColor::new(1, 2, 3)),
+            RgbColor::new(1, 2, 3)
+        );
     }
 
     #[test]
@@ -369,13 +382,23 @@ mod tests {
     #[test]
     fn hsv_roundtrip_is_consistent() {
         for hue in [0_u16, 60, 120, 180, 210, 270, 330] {
-            let hex = hsv_to_hex(HsvColor { h: hue, s: 80, v: 90 });
+            let hex = hsv_to_hex(HsvColor {
+                h: hue,
+                s: 80,
+                v: 90,
+            });
             let back = hex_to_hsv(&hex);
             assert!((i32::from(back.s) - 80).abs() <= 2);
             assert!((i32::from(back.v) - 90).abs() <= 2);
         }
-        assert_eq!(rgb_to_hsv(RgbColor::new(0, 0, 0)), HsvColor { h: 0, s: 0, v: 0 });
-        assert_eq!(parse_color_to_rgba("#11223380", RgbColor::new(0, 0, 0).with_alpha(1.0)).r, 0x11);
+        assert_eq!(
+            rgb_to_hsv(RgbColor::new(0, 0, 0)),
+            HsvColor { h: 0, s: 0, v: 0 }
+        );
+        assert_eq!(
+            parse_color_to_rgba("#11223380", RgbColor::new(0, 0, 0).with_alpha(1.0)).r,
+            0x11
+        );
         assert!((RgbaColor::new(1, 2, 3, f32::NAN).a - 1.0).abs() < f32::EPSILON);
     }
 }

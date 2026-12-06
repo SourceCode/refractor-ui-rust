@@ -152,7 +152,10 @@ impl RenderOnce for RefractiveLensContainer {
                             Corners::all(px(d * 0.5)),
                             linear_gradient(
                                 145.0,
-                                linear_color_stop(rgb_to_hsla(RgbColor::new(255, 255, 255), 0.24 * intensity), 0.0),
+                                linear_color_stop(
+                                    rgb_to_hsla(RgbColor::new(255, 255, 255), 0.24 * intensity),
+                                    0.0,
+                                ),
                                 linear_color_stop(rgb_to_hsla(secondary, 0.14 * intensity), 1.0),
                             ),
                             Edges::all(px(1.25)),
@@ -171,12 +174,10 @@ impl RenderOnce for RefractiveLensContainer {
                     .text_color(fg)
                     .child(self.title),
             )
-            .child(
-                div()
-                    .text_size(px(11.0))
-                    .text_color(muted)
-                    .child(format!("IOR {:.2} · Magnification {:.2}x", self.ior, self.magnification)),
-            );
+            .child(div().text_size(px(11.0)).text_color(muted).child(format!(
+                "IOR {:.2} · Magnification {:.2}x",
+                self.ior, self.magnification
+            )));
 
         if let Some(ov) = theme.components.get(Self::component_name()) {
             root = apply_component_override(root, ov);
@@ -822,16 +823,11 @@ impl RenderOnce for HolographicFoilSheen {
             );
 
         if show {
-            root = root.child(
-                div()
-                    .absolute()
-                    .inset_0()
-                    .bg(linear_gradient(
-                        125.0 + self.tilt_degrees * 3.0,
-                        linear_color_stop(rgb_to_hsla(c1, alpha), 0.0),
-                        linear_color_stop(rgb_to_hsla(c2, alpha), 1.0),
-                    )),
-            );
+            root = root.child(div().absolute().inset_0().bg(linear_gradient(
+                125.0 + self.tilt_degrees * 3.0,
+                linear_color_stop(rgb_to_hsla(c1, alpha), 0.0),
+                linear_color_stop(rgb_to_hsla(c2, alpha), 1.0),
+            )));
         }
 
         if let Some(ov) = theme.components.get(Self::component_name()) {
@@ -945,7 +941,8 @@ impl RenderOnce for MetaballFluidBackdrop {
                             let orb = Bounds::new(
                                 point(
                                     bounds.origin.x + px(w * frac - d * 0.5),
-                                    bounds.origin.y + px(h * (0.35 + (idx % 2) as f32 * 0.3) - d * 0.5),
+                                    bounds.origin.y
+                                        + px(h * (0.35 + (idx % 2) as f32 * 0.3) - d * 0.5),
                                 ),
                                 size(px(d), px(d)),
                             );
@@ -1050,7 +1047,11 @@ impl RenderOnce for OpticalDepthVignette {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = active_theme(cx);
         let budget = ShaderBudget::from_theme(&theme, false);
-        let alpha = if self.active { self.dim_opacity * 0.55 } else { 0.0 };
+        let alpha = if self.active {
+            self.dim_opacity * 0.55
+        } else {
+            0.0
+        };
         let fx = self.focus_x;
         let fy = self.focus_y;
         let ap = self.aperture;
@@ -1069,7 +1070,10 @@ impl RenderOnce for OpticalDepthVignette {
                         }
                         let w: f32 = bounds.size.width.into();
                         let h: f32 = bounds.size.height.into();
-                        window.paint_quad(fill(bounds, rgb_to_hsla(RgbColor::new(10, 14, 24), alpha)));
+                        window.paint_quad(fill(
+                            bounds,
+                            rgb_to_hsla(RgbColor::new(10, 14, 24), alpha),
+                        ));
                         if budget.performance_mode.allows_fx_overlays() {
                             let d = w.min(h).max(40.0) * ap * 1.6;
                             let aperture_rect = Bounds::new(

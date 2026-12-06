@@ -37,17 +37,15 @@ use refractor_core::{
 use refractor_themes::{
     all_themes, resolve_theme_by_id, search_themes, theme_categories, themes_by_material,
 };
-use refractor_tokens::{
-    ThemeMaterial, ThemeOverlayFx, ThemePerformanceMode, contrast_ratio,
-};
+use refractor_tokens::{ThemeMaterial, ThemeOverlayFx, ThemePerformanceMode, contrast_ratio};
 
 #[test]
-fn validates_all_339_components_and_58_categories_metadata() {
+fn validates_all_491_components_and_76_categories_metadata() {
     let specs = all_component_specs();
-    assert_eq!(specs.len(), 339);
+    assert_eq!(specs.len(), 491);
 
     let groups = all_component_groups();
-    assert_eq!(groups.len(), 58);
+    assert_eq!(groups.len(), 76);
 
     let mut total_in_groups = 0;
     for group in &groups {
@@ -55,10 +53,60 @@ fn validates_all_339_components_and_58_categories_metadata() {
         assert!(!members.is_empty(), "group {group} must not be empty");
         total_in_groups += members.len();
     }
-    assert_eq!(total_in_groups, 339);
+    assert_eq!(total_in_groups, 491);
+
+    // Verify v1.53-v1.63 canonical groups have exact counts
+    assert_eq!(components_in_group("Motion, Gestures & Scroll").len(), 7);
+    assert_eq!(
+        components_in_group("Animated Media & Motion Tooling").len(),
+        6
+    );
+    assert_eq!(
+        components_in_group("Optical Material, A11y & Composition").len(),
+        7
+    );
+    assert_eq!(
+        components_in_group("Property Sheets & Classic Configuration Dialogs").len(),
+        5
+    );
+    assert_eq!(
+        components_in_group("Observability & Metric Dashboards").len(),
+        7
+    );
+    assert_eq!(
+        components_in_group("Log Management, APM & Incident Ops").len(),
+        18
+    );
+    assert_eq!(
+        components_in_group("Visual Page Builder & Section Blocks").len(),
+        13
+    );
+    assert_eq!(
+        components_in_group("Site Styles, Publishing & SEO").len(),
+        11
+    );
+    assert_eq!(
+        components_in_group("Infinite Canvas & Spatial Primitives").len(),
+        13
+    );
+    assert_eq!(
+        components_in_group("Spatial Organization & Multiplayer Facilitation").len(),
+        14
+    );
+    assert_eq!(
+        components_in_group("Color, Hue, Saturation & Tonal Adjustment").len(),
+        8
+    );
+    assert_eq!(
+        components_in_group("Frame Animation, History & Automation").len(),
+        7
+    );
 
     // Verify the 3 new v1.50-v1.52 groups have exact counts (8 + 8 + 9 = 25)
-    assert_eq!(components_in_group("Dynamic Gradient & AI-Glow FX").len(), 8);
+    assert_eq!(
+        components_in_group("Dynamic Gradient & AI-Glow FX").len(),
+        8
+    );
     assert_eq!(components_in_group("Shader & Optical FX").len(), 8);
     assert_eq!(
         components_in_group("Loaders, Skeletons & Data Transitions").len(),
@@ -92,7 +140,9 @@ fn validates_all_40_flagship_and_catalog_component_builders() {
     let _b5 = SplitButton::new("Export");
     let _b6 = FloatingActionButton::new("+").label("New");
 
-    let _i1 = TextInput::new("hello").label("Query").placeholder("Search...");
+    let _i1 = TextInput::new("hello")
+        .label("Query")
+        .placeholder("Search...");
     let _i2 = TextArea::new("body").label("Notes").rows(6);
     let _i3 = ToggleSwitch::new(true).label("Optics");
     let _i4 = Checkbox::new(true, "Accept");
@@ -238,7 +288,9 @@ fn validates_all_25_new_fx_shader_and_loader_components_positive_negative_and_ad
     assert!((grain.opacity - 0.4).abs() < f32::EPSILON);
 
     // Positive + negative + adversarial ripple pool checks
-    let mut ripple = LiquidRippleTrigger::new("Tap").max_ripples(99).duration_ms(10);
+    let mut ripple = LiquidRippleTrigger::new("Tap")
+        .max_ripples(99)
+        .duration_ms(10);
     assert_eq!(ripple.max_ripples, 8);
     assert_eq!(ripple.duration_ms, 150);
     for i in 0..20_u64 {
@@ -391,7 +443,10 @@ fn validates_shader_engine_disposal_pointer_coalescer_ring_buffer_and_performanc
             emitted += 1;
         }
     }
-    assert!(emitted <= 15, "60fps coalescer should emit <= 15 times in 200ms, got {emitted}");
+    assert!(
+        emitted <= 15,
+        "60fps coalescer should emit <= 15 times in 200ms, got {emitted}"
+    );
     assert!(coalescer.coalesced_count() >= 185);
     assert!(coalescer.push(f32::NAN, 0.5, 300.0).is_none());
     assert!(coalescer.flush(205.0).is_some());

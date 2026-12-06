@@ -1,0 +1,218 @@
+{
+  "version": "1.3.0",
+  "shaders": [
+    {
+      "id": "fluid-mesh",
+      "variant": "FluidMesh",
+      "wgslEntryPoint": "fs_fluid_mesh",
+      "defaultIntensity": 0.85,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Multi-stop organic fluid mesh gradient shader with smooth chromatic interpolation.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::FluidMesh;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "refractive-lens",
+      "variant": "RefractiveLens",
+      "wgslEntryPoint": "fs_refractive_lens",
+      "defaultIntensity": 0.9,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Convex optical lens distortion and edge refraction shader for glass containers.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::RefractiveLens;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "chromatic-dispersion",
+      "variant": "ChromaticDispersion",
+      "wgslEntryPoint": "fs_chromatic_dispersion",
+      "defaultIntensity": 0.88,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Prismatic RGB spectral dispersion along curved optical glass edges.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::ChromaticDispersion;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "caustic-light",
+      "variant": "CausticLight",
+      "wgslEntryPoint": "fs_caustic_light",
+      "defaultIntensity": 0.72,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Animated caustic light refraction bands projected across studio surfaces.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::CausticLight;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "frosted-grain",
+      "variant": "FrostedGrain",
+      "wgslEntryPoint": "fs_frosted_grain",
+      "defaultIntensity": 0.14,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "High-frequency micro-etched frosted glass grain texture eliminating gradient banding.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::FrostedGrain;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "liquid-ripple",
+      "variant": "LiquidRipple",
+      "wgslEntryPoint": "fs_liquid_ripple",
+      "defaultIntensity": 0.9,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Pointer-originating concentric liquid ripple wave shader with damped decay.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::LiquidRipple;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "holographic-foil",
+      "variant": "HolographicFoil",
+      "wgslEntryPoint": "fs_holographic_foil",
+      "defaultIntensity": 0.85,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "View-angle iridescent holographic foil sheen for cards, badges, and metallic accents.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::HolographicFoil;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "metaball-fluid",
+      "variant": "MetaballFluid",
+      "wgslEntryPoint": "fs_metaball_fluid",
+      "defaultIntensity": 0.85,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Smooth implicit-surface metaball fluid backdrop for ambient AI and hero stages.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::MetaballFluid;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "optical-vignette",
+      "variant": "OpticalVignette",
+      "wgslEntryPoint": "fs_optical_vignette",
+      "defaultIntensity": 0.58,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Soft radial optical depth vignette framing focal workspaces and dialogs.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::OpticalVignette;\nlet _entry = kind.wgsl_entry_point();"
+    },
+    {
+      "id": "thinking-orb",
+      "variant": "ThinkingOrb",
+      "wgslEntryPoint": "fs_thinking_orb",
+      "defaultIntensity": 0.82,
+      "maxDpr": 1.5,
+      "defaultMaxDimensionPx": 768,
+      "hardMaxDimensionPx": 1024,
+      "description": "Luminous multi-harmonic AI thinking orb shader with reduced-motion calm fallback.",
+      "rustSnippet": "use refractor_core::{OpticalShaderKind, ShaderBudget, ShaderUniforms};\nuse refractor_themes::alabaster_theme;\n\nlet theme = alabaster_theme();\nlet budget = ShaderBudget::from_theme(&theme, false);\nlet kind = OpticalShaderKind::ThinkingOrb;\nlet _entry = kind.wgsl_entry_point();"
+    }
+  ],
+  "overlays": [
+    {
+      "id": "none",
+      "variant": "None",
+      "defaultOpacity": 0.0,
+      "maxOpacity": 0.4,
+      "stepPx": 0.0,
+      "description": "No texture overlay; pure studio backdrop gradient.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::None;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "noise",
+      "variant": "Noise",
+      "defaultOpacity": 0.04,
+      "maxOpacity": 0.4,
+      "stepPx": 6.0,
+      "description": "Staggered dual-tone micro-noise film texture.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::Noise;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "scanlines",
+      "variant": "Scanlines",
+      "defaultOpacity": 0.16,
+      "maxOpacity": 0.4,
+      "stepPx": 4.0,
+      "description": "Horizontal CRT scanline lattice at 4px pitch.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::Scanlines;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "cyber-grid",
+      "variant": "CyberGrid",
+      "defaultOpacity": 0.18,
+      "maxOpacity": 0.4,
+      "stepPx": 36.0,
+      "description": "Wide neon architectural cybernetic coordinate grid.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::CyberGrid;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "retro-grid",
+      "variant": "RetroGrid",
+      "defaultOpacity": 0.18,
+      "maxOpacity": 0.4,
+      "stepPx": 28.0,
+      "description": "Synthwave perspective-inspired geometric grid.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::RetroGrid;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "dot-matrix",
+      "variant": "DotMatrix",
+      "defaultOpacity": 0.12,
+      "maxOpacity": 0.4,
+      "stepPx": 8.0,
+      "description": "Precision 8px isometric technical dot matrix.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::DotMatrix;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "paper-grain",
+      "variant": "PaperGrain",
+      "defaultOpacity": 0.06,
+      "maxOpacity": 0.4,
+      "stepPx": 10.0,
+      "description": "Subtle diagonal fibrous editorial paper grain.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::PaperGrain;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "crt-rgb",
+      "variant": "CrtRgb",
+      "defaultOpacity": 0.16,
+      "maxOpacity": 0.4,
+      "stepPx": 4.0,
+      "description": "RGB phosphor subpixel triad aperture grille overlay.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::CrtRgb;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    },
+    {
+      "id": "hazard-stripes",
+      "variant": "HazardStripes",
+      "defaultOpacity": 0.14,
+      "maxOpacity": 0.4,
+      "stepPx": 24.0,
+      "description": "Diagonal industrial warning stripes via native GPU pattern_slash.",
+      "rustSnippet": "use refractor_core::{FxOverlaySpec, OpticalBackdrop};\nuse refractor_themes::alabaster_theme;\nuse refractor_tokens::ThemeOverlayFx;\n\nlet mut theme = alabaster_theme();\ntheme.fx.wallpaper_overlay = ThemeOverlayFx::HazardStripes;\nlet spec = FxOverlaySpec::from_theme(&theme, false);"
+    }
+  ],
+  "performanceModes": [
+    {
+      "id": "balanced",
+      "blurScale": 1.0,
+      "allowsAnimations": true,
+      "allowsFxOverlays": true
+    },
+    {
+      "id": "high",
+      "blurScale": 0.5,
+      "allowsAnimations": true,
+      "allowsFxOverlays": true
+    },
+    {
+      "id": "max",
+      "blurScale": 0.0,
+      "allowsAnimations": false,
+      "allowsFxOverlays": false
+    }
+  ]
+}

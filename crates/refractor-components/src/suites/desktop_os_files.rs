@@ -2,9 +2,7 @@
 //! Window Anatomy & Tiling, Menus & Launchers, System Tray & Control Center, Hardware HUDs,
 //! and Native System Dialogs (48 bespoke GPUI components).
 
-use gpui::{
-    App, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, px,
-};
+use gpui::{App, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, px};
 use refractor_core::{
     BaseProps, SurfaceVariant, active_theme, apply_component_override, color_str_to_hsla,
     optical_surface,
@@ -124,7 +122,10 @@ macro_rules! bespoke_os_widget {
                         .child(kv_rows(
                             &theme,
                             vec![
-                                (SharedString::from("crates/"), SharedString::from("7 crates")),
+                                (
+                                    SharedString::from("crates/"),
+                                    SharedString::from("7 crates"),
+                                ),
                                 (SharedString::from("apps/"), SharedString::from("2 apps")),
                             ],
                         )),
@@ -166,12 +167,13 @@ macro_rules! bespoke_os_widget {
                             vec![SharedString::from("Cancel"), SharedString::from("Confirm")],
                             Some(1),
                         )),
-                    OsKind::HardwareHud => root
-                        .child(gpu_meter(&theme, self.level, true))
-                        .child(kv_rows(
-                            &theme,
-                            vec![(SharedString::from("Level"), self.value)],
-                        )),
+                    OsKind::HardwareHud => {
+                        root.child(gpu_meter(&theme, self.level, true))
+                            .child(kv_rows(
+                                &theme,
+                                vec![(SharedString::from("Level"), self.value)],
+                            ))
+                    }
                 }
             }
         }
@@ -179,67 +181,355 @@ macro_rules! bespoke_os_widget {
 }
 
 // Desktop OS & Windowing Metaphors (4)
-bespoke_os_widget!(AppMenuBar, "App Menu Bar", "Global", "File • Edit • View • Help", MenuBar);
-bespoke_os_widget!(MillerColumnsBrowser, "Miller Columns Browser", "3 Columns", "/workspace/crates/refractor-core", FileExplorer);
-bespoke_os_widget!(QuickLookPreviewer, "Quick Look Previewer", "Spacebar", "README.md • 3.2 KB", SystemDialog);
-bespoke_os_widget!(RadialContextMenu, "Radial Context Menu", "Pie", "6 radial actions", TilingGrid);
+bespoke_os_widget!(
+    AppMenuBar,
+    "App Menu Bar",
+    "Global",
+    "File • Edit • View • Help",
+    MenuBar
+);
+bespoke_os_widget!(
+    MillerColumnsBrowser,
+    "Miller Columns Browser",
+    "3 Columns",
+    "/workspace/crates/refractor-core",
+    FileExplorer
+);
+bespoke_os_widget!(
+    QuickLookPreviewer,
+    "Quick Look Previewer",
+    "Spacebar",
+    "README.md • 3.2 KB",
+    SystemDialog
+);
+bespoke_os_widget!(
+    RadialContextMenu,
+    "Radial Context Menu",
+    "Pie",
+    "6 radial actions",
+    TilingGrid
+);
 
 // File Explorer Navigation & Views (7)
-bespoke_os_widget!(DirectoryFilterBar, "Directory Filter Bar", "Filter", "*.rs • Modified Today", FileExplorer);
-bespoke_os_widget!(DualPaneCommander, "Dual-Pane Commander", "Left | Right", "crates/ ⇄ apps/", FileExplorer);
-bespoke_os_widget!(EditablePathBar, "Editable Path Bar", "Path", "J:/code/refractor-ui-rust", FileExplorer);
-bespoke_os_widget!(FileMetadataInspector, "File Metadata Inspector", "Stat", "Cargo.toml • UTF-8 • 1.8 KB", FileExplorer);
-bespoke_os_widget!(FileViewModeBar, "File View Mode Bar", "Views", "Icons • List • Columns • Gallery", MenuBar);
-bespoke_os_widget!(MarqueeSelectionBox, "Marquee Selection Box", "Rubberband", "4 items selected", TilingGrid);
-bespoke_os_widget!(MountedVolumesSidebar, "Mounted Volumes Sidebar", "Drives", "NVMe C: • Workspace J:", FileExplorer);
+bespoke_os_widget!(
+    DirectoryFilterBar,
+    "Directory Filter Bar",
+    "Filter",
+    "*.rs • Modified Today",
+    FileExplorer
+);
+bespoke_os_widget!(
+    DualPaneCommander,
+    "Dual-Pane Commander",
+    "Left | Right",
+    "crates/ ⇄ apps/",
+    FileExplorer
+);
+bespoke_os_widget!(
+    EditablePathBar,
+    "Editable Path Bar",
+    "Path",
+    "J:/code/refractor-ui-rust",
+    FileExplorer
+);
+bespoke_os_widget!(
+    FileMetadataInspector,
+    "File Metadata Inspector",
+    "Stat",
+    "Cargo.toml • UTF-8 • 1.8 KB",
+    FileExplorer
+);
+bespoke_os_widget!(
+    FileViewModeBar,
+    "File View Mode Bar",
+    "Views",
+    "Icons • List • Columns • Gallery",
+    MenuBar
+);
+bespoke_os_widget!(
+    MarqueeSelectionBox,
+    "Marquee Selection Box",
+    "Rubberband",
+    "4 items selected",
+    TilingGrid
+);
+bespoke_os_widget!(
+    MountedVolumesSidebar,
+    "Mounted Volumes Sidebar",
+    "Drives",
+    "NVMe C: • Workspace J:",
+    FileExplorer
+);
 
 // File Management & Operations (6)
-bespoke_os_widget!(ArchiveInspector, "Archive Inspector", "ZIP/TAR", "refractor-v2.0.0.tar.gz • 42 files", FileExplorer);
-bespoke_os_widget!(BatchRenameUtility, "Batch Rename Utility", "Pattern", "icon_{n:02}.svg (12 files)", SystemDialog);
-bespoke_os_widget!(FileConflictDialog, "File Conflict Dialog", "Conflict", "Keep Both • Replace • Skip", SystemDialog);
-bespoke_os_widget!(FileTransferQueue, "File Transfer Queue", "640 MB/s", "Copying 314 assets (75%)", TransferProgress);
-bespoke_os_widget!(PermissionsSharingMatrix, "Permissions & Sharing", "ACL", "Owner RWX • Team R-X", FileExplorer);
-bespoke_os_widget!(TrashRecoveryBanner, "Trash Recovery Banner", "Undo", "3 items in Trash • Restore", SystemDialog);
+bespoke_os_widget!(
+    ArchiveInspector,
+    "Archive Inspector",
+    "ZIP/TAR",
+    "refractor-v2.0.0.tar.gz • 42 files",
+    FileExplorer
+);
+bespoke_os_widget!(
+    BatchRenameUtility,
+    "Batch Rename Utility",
+    "Pattern",
+    "icon_{n:02}.svg (12 files)",
+    SystemDialog
+);
+bespoke_os_widget!(
+    FileConflictDialog,
+    "File Conflict Dialog",
+    "Conflict",
+    "Keep Both • Replace • Skip",
+    SystemDialog
+);
+bespoke_os_widget!(
+    FileTransferQueue,
+    "File Transfer Queue",
+    "640 MB/s",
+    "Copying 314 assets (75%)",
+    TransferProgress
+);
+bespoke_os_widget!(
+    PermissionsSharingMatrix,
+    "Permissions & Sharing",
+    "ACL",
+    "Owner RWX • Team R-X",
+    FileExplorer
+);
+bespoke_os_widget!(
+    TrashRecoveryBanner,
+    "Trash Recovery Banner",
+    "Undo",
+    "3 items in Trash • Restore",
+    SystemDialog
+);
 
 // Window Anatomy & Controls (5)
-bespoke_os_widget!(FloatingInspectorPalette, "Floating Inspector Palette", "Utility", "Optical Properties", WindowChrome);
-bespoke_os_widget!(MergedWindowTabBar, "Merged Window Tab Bar", "3 Tabs", "Workbench • Studio • Docs", WindowChrome);
-bespoke_os_widget!(WindowAttachedSheet, "Window Attached Sheet", "Sheet", "Export Theme Preset JSON", SystemDialog);
-bespoke_os_widget!(WindowResizeFrame, "Window Resize Frame", "1280×820", "8-edge resize handles", WindowChrome);
-bespoke_os_widget!(WindowUtilityControls, "Window Utility Controls", "Pin", "Always on Top • Shade", WindowChrome);
+bespoke_os_widget!(
+    FloatingInspectorPalette,
+    "Floating Inspector Palette",
+    "Utility",
+    "Optical Properties",
+    WindowChrome
+);
+bespoke_os_widget!(
+    MergedWindowTabBar,
+    "Merged Window Tab Bar",
+    "3 Tabs",
+    "Workbench • Studio • Docs",
+    WindowChrome
+);
+bespoke_os_widget!(
+    WindowAttachedSheet,
+    "Window Attached Sheet",
+    "Sheet",
+    "Export Theme Preset JSON",
+    SystemDialog
+);
+bespoke_os_widget!(
+    WindowResizeFrame,
+    "Window Resize Frame",
+    "1280×820",
+    "8-edge resize handles",
+    WindowChrome
+);
+bespoke_os_widget!(
+    WindowUtilityControls,
+    "Window Utility Controls",
+    "Pin",
+    "Always on Top • Shade",
+    WindowChrome
+);
 
 // Window Management & Desktop Tiling (6)
-bespoke_os_widget!(MinimizedWindowTray, "Minimized Window Tray", "2 Min", "Terminal • Audio Mixer", MenuBar);
-bespoke_os_widget!(SnapZoneOverlay, "Snap Zone Overlay", "Zones", "Left Half • Right Half • Grid", TilingGrid);
-bespoke_os_widget!(VirtualDesktopBar, "Virtual Desktop Bar", "Spaces", "Desktop 1 • Desktop 2 • Studio", MenuBar);
-bespoke_os_widget!(WindowExposeGrid, "Window Exposé Grid", "Overview", "6 open windows", TilingGrid);
-bespoke_os_widget!(WindowLayoutPopover, "Window Layout Popover", "Layouts", "50/50 • 70/30 • Quad", TilingGrid);
-bespoke_os_widget!(WindowSwitcherOverlay, "Window Switcher Overlay", "Alt+Tab", "Refractor Workbench", TilingGrid);
+bespoke_os_widget!(
+    MinimizedWindowTray,
+    "Minimized Window Tray",
+    "2 Min",
+    "Terminal • Audio Mixer",
+    MenuBar
+);
+bespoke_os_widget!(
+    SnapZoneOverlay,
+    "Snap Zone Overlay",
+    "Zones",
+    "Left Half • Right Half • Grid",
+    TilingGrid
+);
+bespoke_os_widget!(
+    VirtualDesktopBar,
+    "Virtual Desktop Bar",
+    "Spaces",
+    "Desktop 1 • Desktop 2 • Studio",
+    MenuBar
+);
+bespoke_os_widget!(
+    WindowExposeGrid,
+    "Window Exposé Grid",
+    "Overview",
+    "6 open windows",
+    TilingGrid
+);
+bespoke_os_widget!(
+    WindowLayoutPopover,
+    "Window Layout Popover",
+    "Layouts",
+    "50/50 • 70/30 • Quad",
+    TilingGrid
+);
+bespoke_os_widget!(
+    WindowSwitcherOverlay,
+    "Window Switcher Overlay",
+    "Alt+Tab",
+    "Refractor Workbench",
+    TilingGrid
+);
 
 // Menus & Launchers (5)
-bespoke_os_widget!(AppLauncherMenu, "App Launcher Menu", "Start", "Pinned & Recent Apps", MenuBar);
-bespoke_os_widget!(CascadingSubmenu, "Cascading Submenu", "Nested", "Theme › Cyber › Cyberpunk", MenuBar);
-bespoke_os_widget!(RichContextMenu, "Rich Context Menu", "Context", "Copy • Swizzle • Inspect", MenuBar);
-bespoke_os_widget!(SystemSpotlightLauncher, "System Spotlight Launcher", "⌘Space", "Search apps, files & themes...", FileExplorer);
-bespoke_os_widget!(TearOffMenu, "Tear-Off Menu", "Floating", "Detached Tool Palette", WindowChrome);
+bespoke_os_widget!(
+    AppLauncherMenu,
+    "App Launcher Menu",
+    "Start",
+    "Pinned & Recent Apps",
+    MenuBar
+);
+bespoke_os_widget!(
+    CascadingSubmenu,
+    "Cascading Submenu",
+    "Nested",
+    "Theme › Cyber › Cyberpunk",
+    MenuBar
+);
+bespoke_os_widget!(
+    RichContextMenu,
+    "Rich Context Menu",
+    "Context",
+    "Copy • Swizzle • Inspect",
+    MenuBar
+);
+bespoke_os_widget!(
+    SystemSpotlightLauncher,
+    "System Spotlight Launcher",
+    "⌘Space",
+    "Search apps, files & themes...",
+    FileExplorer
+);
+bespoke_os_widget!(
+    TearOffMenu,
+    "Tear-Off Menu",
+    "Floating",
+    "Detached Tool Palette",
+    WindowChrome
+);
 
 // System Tray & Control Center (5)
-bespoke_os_widget!(ClockCalendarPopover, "Clock & Calendar Popover", "12:59 PM", "Sun, Nov 22, 2026", SystemDialog);
-bespoke_os_widget!(ControlCenterGrid, "Control Center Grid", "Quick", "Wi-Fi • Display • Sound", ControlCenter);
-bespoke_os_widget!(NetworkVpnPopover, "Network & VPN Popover", "10 Gbps", "LAN Connected • WireGuard On", ControlCenter);
-bespoke_os_widget!(PerAppAudioMixer, "Per-App Audio Mixer", "WASAPI", "Workbench 80% • DAW 100%", HardwareHud);
-bespoke_os_widget!(SystemTrayCluster, "System Tray Cluster", "Tray", "Net • Vol • Bat 100% • 12:59", MenuBar);
+bespoke_os_widget!(
+    ClockCalendarPopover,
+    "Clock & Calendar Popover",
+    "12:59 PM",
+    "Sun, Nov 22, 2026",
+    SystemDialog
+);
+bespoke_os_widget!(
+    ControlCenterGrid,
+    "Control Center Grid",
+    "Quick",
+    "Wi-Fi • Display • Sound",
+    ControlCenter
+);
+bespoke_os_widget!(
+    NetworkVpnPopover,
+    "Network & VPN Popover",
+    "10 Gbps",
+    "LAN Connected • WireGuard On",
+    ControlCenter
+);
+bespoke_os_widget!(
+    PerAppAudioMixer,
+    "Per-App Audio Mixer",
+    "WASAPI",
+    "Workbench 80% • DAW 100%",
+    HardwareHud
+);
+bespoke_os_widget!(
+    SystemTrayCluster,
+    "System Tray Cluster",
+    "Tray",
+    "Net • Vol • Bat 100% • 12:59",
+    MenuBar
+);
 
 // Hardware HUDs & System Overlays (5)
-bespoke_os_widget!(HardwareOsdHud, "Hardware OSD HUD", "Volume", "75% Speaker Output", HardwareHud);
-bespoke_os_widget!(LockScreenOverlay, "Lock Screen Overlay", "Locked", "Touch ID or Password", SystemDialog);
-bespoke_os_widget!(ScreenCaptureHud, "Screen Capture HUD", "Capture", "Window • Region • Record", MenuBar);
-bespoke_os_widget!(SessionPowerOverlay, "Session Power Overlay", "Power", "Sleep • Restart • Shut Down", SystemDialog);
-bespoke_os_widget!(TaskManagerDialog, "Task Manager Dialog", "Processes", "CPU 12% • GPU 8% • 314 widgets", TransferProgress);
+bespoke_os_widget!(
+    HardwareOsdHud,
+    "Hardware OSD HUD",
+    "Volume",
+    "75% Speaker Output",
+    HardwareHud
+);
+bespoke_os_widget!(
+    LockScreenOverlay,
+    "Lock Screen Overlay",
+    "Locked",
+    "Touch ID or Password",
+    SystemDialog
+);
+bespoke_os_widget!(
+    ScreenCaptureHud,
+    "Screen Capture HUD",
+    "Capture",
+    "Window • Region • Record",
+    MenuBar
+);
+bespoke_os_widget!(
+    SessionPowerOverlay,
+    "Session Power Overlay",
+    "Power",
+    "Sleep • Restart • Shut Down",
+    SystemDialog
+);
+bespoke_os_widget!(
+    TaskManagerDialog,
+    "Task Manager Dialog",
+    "Processes",
+    "CPU 12% • GPU 8% • 314 widgets",
+    TransferProgress
+);
 
 // Desktop Surfaces & Native System Dialogs (5)
-bespoke_os_widget!(DesktopIconCanvas, "Desktop Icon Canvas", "Desktop", "6 desktop shortcuts", TilingGrid);
-bespoke_os_widget!(DesktopWidgetFrame, "Desktop Widget Frame", "Widget", "Live Telemetry Glass Widget", WindowChrome);
-bespoke_os_widget!(SystemAboutCard, "System About Card", "v2.0.0", "Refractor UI for Rust • GPUI", SystemDialog);
-bespoke_os_widget!(SystemFileDialog, "System File Dialog", "Open", "Select Rust Workspace Folder", FileExplorer);
-bespoke_os_widget!(SystemPreferencesShell, "System Preferences Shell", "Settings", "Appearance • Displays • Privacy", ControlCenter);
+bespoke_os_widget!(
+    DesktopIconCanvas,
+    "Desktop Icon Canvas",
+    "Desktop",
+    "6 desktop shortcuts",
+    TilingGrid
+);
+bespoke_os_widget!(
+    DesktopWidgetFrame,
+    "Desktop Widget Frame",
+    "Widget",
+    "Live Telemetry Glass Widget",
+    WindowChrome
+);
+bespoke_os_widget!(
+    SystemAboutCard,
+    "System About Card",
+    "v2.0.0",
+    "Refractor UI for Rust • GPUI",
+    SystemDialog
+);
+bespoke_os_widget!(
+    SystemFileDialog,
+    "System File Dialog",
+    "Open",
+    "Select Rust Workspace Folder",
+    FileExplorer
+);
+bespoke_os_widget!(
+    SystemPreferencesShell,
+    "System Preferences Shell",
+    "Settings",
+    "Appearance • Displays • Privacy",
+    ControlCenter
+);
