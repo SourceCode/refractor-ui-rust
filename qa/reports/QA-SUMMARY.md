@@ -1,6 +1,6 @@
 # QA Executive Summary & Certification Report — Refractor UI for Rust v1.3.0
 
-- **Date:** 2026-12-06 16:00 UTC
+- **Date:** 2026-12-06 16:16 UTC
 - **Framework Version:** `1.3.0` (Rust Edition 2024, `rustc 1.99.1`, `gpui 0.2.2`)
 - **Verified Native Host:** Windows 11 x86_64 · NVIDIA GeForce RTX 4090 (Driver `32.0.16.1088`) · DirectX 12
 - **Verified Web QA Browsers:** Chromium & Firefox (Playwright headless) across 13 viewports (`320px`–`2560px`) and 25 routes under `/refractor-ui-rust/`
@@ -30,4 +30,4 @@
 ## Transparent Verification Boundaries (Preserved as Unverified)
 - **macOS (Metal) & Linux (Vulkan/X11/Wayland) Native Visual Execution:** Supported by `gpui 0.2.2` and `.github/ci-templates/ci.yml` matrix, but native runtime screenshots were only executed on the Windows 11 DX12 host.
 - **Native OS Accessibility Tree (UIA / NSAccessibility / AT-SPI):** Upstream `gpui 0.2.2` OS accessibility tree bindings remain an external platform boundary; documented transparently in `docs/#accessibility` and `QA-ACCESSIBILITY.md`.
-- **Live GitHub Pages Production Verification:** Local `/refractor-ui-rust/` base-path deployment was verified via Playwright; public GitHub Pages URL verification requires an authorized git push/deploy.
+- **Live GitHub Pages Production Verification:** **PASSED** — independently verified via Playwright (Chromium + Firefox) directly against `https://sourcecode.github.io/refractor-ui-rust/` (`25/25` routes, `13/13` viewports, `0` console/page errors, `0` broken images, `1182.7ms` HTTPS load).

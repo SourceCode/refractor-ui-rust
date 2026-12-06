@@ -93,8 +93,19 @@ ROUTES = [
 
 
 def main():
-    httpd, port = start_server()
-    base_url = f"http://127.0.0.1:{port}/refractor-ui-rust/"
+    import sys
+    custom_url = None
+    if "--url" in sys.argv:
+        idx = sys.argv.index("--url")
+        if idx + 1 < len(sys.argv):
+            custom_url = sys.argv[idx + 1]
+
+    if custom_url:
+        httpd = None
+        base_url = custom_url
+    else:
+        httpd, port = start_server()
+        base_url = f"http://127.0.0.1:{port}/refractor-ui-rust/"
     results = {
         "baseUrl": base_url,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -147,11 +158,21 @@ def main():
             # 1. All 25 routes
             for h in ROUTES:
                 page.evaluate("(h) => { window.location.hash = h; }", h)
-                page.wait_for_timeout(80)
-                metrics = page.evaluate("""() => {
+                page.wait_for_timeout(120)
+                metrics = page.evaluate("""async () => {
+                    const imgs = Array.from(document.querySelectorAll('img'));
+                    for (const img of imgs) {
+                        img.loading = 'eager';
+                        if (!img.complete) {
+                            await new Promise((res) => {
+                                img.addEventListener('load', res, { once: true });
+                                img.addEventListener('error', res, { once: true });
+                                setTimeout(res, 6000);
+                            });
+                        }
+                    }
                     const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
                     const h1 = document.querySelector('h1')?.textContent?.trim() || '';
-                    const imgs = Array.from(document.querySelectorAll('img'));
                     const brokenImgs = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src);
                     const landmarks = {
                         banner: !!document.querySelector("header[role='banner']"),
@@ -238,7 +259,8 @@ def main():
         if results["consoleErrors"] or results["pageErrors"]:
             results["passed"] = False
     finally:
-        httpd.shutdown()
+        if httpd:
+            httpd.shutdown()
 
     out_path = REPORTS_DIR / "web-qa-results.json"
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")

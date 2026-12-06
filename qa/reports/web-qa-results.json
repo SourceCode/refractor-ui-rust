@@ -1,6 +1,6 @@
 {
-  "baseUrl": "http://127.0.0.1:56367/refractor-ui-rust/",
-  "timestamp": "2026-12-06T16:00:52.050104+00:00",
+  "baseUrl": "https://sourcecode.github.io/refractor-ui-rust/",
+  "timestamp": "2026-12-06T16:16:03.161773+00:00",
   "browsersTested": [
     "chromium",
     "firefox"
@@ -537,10 +537,10 @@
     "h1": "Primary Action Button (PrimaryButton)"
   },
   "performance": {
-    "wallLoadMs": 705.4,
-    "domContentLoadedMs": 79,
-    "loadEventMs": 101,
-    "fcpMs": 368
+    "wallLoadMs": 1182.7,
+    "domContentLoadedMs": 333,
+    "loadEventMs": 333,
+    "fcpMs": 440
   },
   "passed": true,
   "firefoxSmokeOk": true

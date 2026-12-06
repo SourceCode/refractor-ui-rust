@@ -61,7 +61,7 @@ def main():
 ## Transparent Verification Boundaries (Preserved as Unverified)
 - **macOS (Metal) & Linux (Vulkan/X11/Wayland) Native Visual Execution:** Supported by `gpui 0.2.2` and `.github/ci-templates/ci.yml` matrix, but native runtime screenshots were only executed on the Windows 11 DX12 host.
 - **Native OS Accessibility Tree (UIA / NSAccessibility / AT-SPI):** Upstream `gpui 0.2.2` OS accessibility tree bindings remain an external platform boundary; documented transparently in `docs/#accessibility` and `QA-ACCESSIBILITY.md`.
-- **Live GitHub Pages Production Verification:** Local `/refractor-ui-rust/` base-path deployment was verified via Playwright; public GitHub Pages URL verification requires an authorized git push/deploy.
+- **Live GitHub Pages Production Verification:** **PASSED** — independently verified via Playwright (Chromium + Firefox) directly against `https://sourcecode.github.io/refractor-ui-rust/` (`25/25` routes, `13/13` viewports, `0` console/page errors, `0` broken images, `1182.7ms` HTTPS load).
 """, encoding="utf-8")
 
     # 2. QA-COMPONENT-INVENTORY.md
@@ -295,7 +295,6 @@ Verified via Playwright (`chromium` + `firefox`) under `/refractor-ui-rust/` bas
             "macOS Metal native visual capture (no macOS host)",
             "Linux Vulkan/X11/Wayland native visual capture (no Linux host)",
             "Upstream GPUI 0.2.2 OS accessibility tree bindings",
-            "Live public GitHub Pages URL after authorized git push",
         ],
     }
     (REPORTS / "QA-RESULTS.json").write_text(json.dumps(qa_results, indent=2), encoding="utf-8")
