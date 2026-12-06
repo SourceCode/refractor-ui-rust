@@ -152,7 +152,7 @@
     const c = STATE.docIndex ? STATE.docIndex.counts : { components: 491, categories: 76, themes: 67, materials: 13, shaders: 10, overlays: 9, apps: 3, adrs: 6 };
     return (
       '<section class="slab">' +
-      '<div class="kicker">Native GPUI · Iced Ergonomics · Open-Internals · v1.3.0</div>' +
+      '<div class="kicker">Native GPUI · Iced Ergonomics · Open-Internals · v1.3.1</div>' +
       "<h1>Refractor UI for Rust Documentation</h1>" +
       '<p class="prose">Authoritative developer and AI-agent documentation for <strong>Refractor UI for Rust</strong> — a 100% native, GPU-accelerated Rust desktop UI framework built on Zed\'s <strong>GPUI</strong> (<code>gpui 0.2.2</code>) with Iced-inspired declarative ergonomics (<code>RefractorApp</code>), strict <code>#![forbid(unsafe_code)]</code> governance, and zero panic escape hatches.</p>' +
       '<div class="btn-row">' +
@@ -862,6 +862,7 @@
       "<h1>Releases, Contributing &amp; AI Agent Catalogs</h1>" +
       "<h2>Recent Releases</h2>" +
       "<ul>" +
+      "<li><strong>v1.3.1 (2026-12-06):</strong> Security hardening release resolving RUI-25..RUI-29 (HTML/URL sanitizer hardening, CLI swizzle workspace confinement &amp; non-clobbering writes, active SHA-pinned least-privilege CI workflows, token-aware <code>scan_for_unsafe</code>, OWASP CSV LF/pipe neutralization, and canonical realpath static server containment).</li>" +
       "<li><strong>v1.3.0 (2026-12-06):</strong> 491 components across 76 categories, first-class Responsive UI Engine (<code>Breakpoint</code>, 15 <code>DEVICE_VIEWPORTS</code>), 4 new enterprise/creative suites (132 components), full documentation portal &amp; automated QA gates.</li>" +
       "<li><strong>v1.2.0 (2026-11-27):</strong> 359 components across 61 categories, Core Motion Engine (<code>SpringConfig</code>), Optical Material tiers, Sensory micro-audio/haptics.</li>" +
       "<li><strong>v1.1.0 (2026-11-26):</strong> 339 components across 58 categories, 10 Optical Shaders, 3-tier GPU performance profiles, <code>SRGB_LINEAR_LUT</code>.</li>" +

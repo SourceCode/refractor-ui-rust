@@ -11,7 +11,8 @@
 //! - `check [--strict]`
 
 use std::env;
-use std::fs;
+use std::fs::{self, OpenOptions};
+use std::io::Write;
 use std::path::Path;
 use std::process::ExitCode;
 
@@ -201,13 +202,14 @@ fn cmd_docs(args: &[String]) -> ExitCode {
 
 fn cmd_swizzle(args: &[String]) -> ExitCode {
     let Some(name) = args.first() else {
-        eprintln!("Usage: refractor swizzle <ComponentName> --out <dir>");
+        eprintln!("Usage: refractor swizzle <ComponentName> --out <dir> [--force]");
         return ExitCode::FAILURE;
     };
     let out_dir = args
         .windows(2)
         .find(|w| w[0] == "--out")
         .map_or("src/ui", |w| w[1].as_str());
+    let force = args.iter().any(|a| a == "--force");
 
     let Some(spec) = find_component_spec(name) else {
         eprintln!(
@@ -225,11 +227,43 @@ fn cmd_swizzle(args: &[String]) -> ExitCode {
         }
     };
 
-    if let Some(parent) = target_path.parent()
-        && let Err(err) = fs::create_dir_all(parent)
-    {
-        eprintln!("Failed to create output directory: {err}");
+    let Ok(workspace_root) = env::current_dir().and_then(fs::canonicalize) else {
+        eprintln!("Security error: unable to resolve canonical workspace root.");
         return ExitCode::FAILURE;
+    };
+
+    if let Some(parent) = target_path.parent() {
+        // Reject any existing symlink component along the relative output directory before creating dirs.
+        let mut probe = workspace_root.clone();
+        for comp in parent.components() {
+            probe.push(comp);
+            if let Ok(meta) = fs::symlink_metadata(&probe)
+                && meta.file_type().is_symlink()
+            {
+                eprintln!(
+                    "Security error: refusing to traverse symlinked output directory '{}'",
+                    probe.display()
+                );
+                return ExitCode::FAILURE;
+            }
+        }
+
+        if let Err(err) = fs::create_dir_all(parent) {
+            eprintln!("Failed to create output directory: {err}");
+            return ExitCode::FAILURE;
+        }
+
+        let Ok(canon_parent) = fs::canonicalize(parent) else {
+            eprintln!("Security error: unable to canonicalize output directory.");
+            return ExitCode::FAILURE;
+        };
+        if !canon_parent.starts_with(&workspace_root) {
+            eprintln!(
+                "Security error: swizzle target escapes workspace root '{}'",
+                workspace_root.display()
+            );
+            return ExitCode::FAILURE;
+        }
     }
 
     let template = format!(
@@ -260,7 +294,26 @@ fn cmd_swizzle(args: &[String]) -> ExitCode {
         group = spec.group,
     );
 
-    if let Err(err) = fs::write(&target_path, template) {
+    let mut open_opts = OpenOptions::new();
+    open_opts.write(true);
+    if force {
+        open_opts.create(true).truncate(true);
+    } else {
+        open_opts.create_new(true);
+    }
+
+    let mut file = match open_opts.open(&target_path) {
+        Ok(f) => f,
+        Err(err) => {
+            eprintln!(
+                "Failed to write swizzled file '{}' (pass --force to overwrite existing files): {err}",
+                target_path.display()
+            );
+            return ExitCode::FAILURE;
+        }
+    };
+
+    if let Err(err) = file.write_all(template.as_bytes()) {
         eprintln!("Failed to write swizzled file: {err}");
         return ExitCode::FAILURE;
     }
@@ -357,6 +410,22 @@ mod tests {
                 "PrimaryButton".to_owned(),
                 "--out".to_owned(),
                 "../../etc".to_owned()
+            ]),
+            ExitCode::FAILURE
+        );
+        assert_eq!(
+            cmd_swizzle(&[
+                "PrimaryButton".to_owned(),
+                "--out".to_owned(),
+                "/etc/refractor".to_owned()
+            ]),
+            ExitCode::FAILURE
+        );
+        assert_eq!(
+            cmd_swizzle(&[
+                "PrimaryButton".to_owned(),
+                "--out".to_owned(),
+                r"\\192.0.2.1\share\ui".to_owned()
             ]),
             ExitCode::FAILURE
         );

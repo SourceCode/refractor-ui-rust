@@ -684,6 +684,90 @@ fn check_repo(root: &Path) -> Vec<String> {
     errors
 }
 
+fn find_forbidden_unsafe_line(content: &str) -> Option<usize> {
+    let bytes = content.as_bytes();
+    let len = bytes.len();
+    let mut i = 0;
+    let mut line = 1usize;
+    let mut block_comment_depth = 0usize;
+    let kw = concat!("unsa", "fe");
+    let allow_attr = concat!("allow(unsa", "fe_code)");
+
+    while i < len {
+        let b = bytes[i];
+        if b == b'\n' {
+            line += 1;
+            i += 1;
+            continue;
+        }
+        // Handle nested /* ... */ block comments
+        if block_comment_depth > 0 {
+            if b == b'/' && i + 1 < len && bytes[i + 1] == b'*' {
+                block_comment_depth += 1;
+                i += 2;
+            } else if b == b'*' && i + 1 < len && bytes[i + 1] == b'/' {
+                block_comment_depth -= 1;
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        // Skip // line comments
+        if b == b'/' && i + 1 < len && bytes[i + 1] == b'/' {
+            i += 2;
+            while i < len && bytes[i] != b'\n' {
+                i += 1;
+            }
+            continue;
+        }
+        // Enter /* block comment
+        if b == b'/' && i + 1 < len && bytes[i + 1] == b'*' {
+            block_comment_depth = 1;
+            i += 2;
+            continue;
+        }
+        // Skip regular string literals "..."
+        if b == b'"' {
+            i += 1;
+            while i < len {
+                if bytes[i] == b'\\' {
+                    i += 2;
+                    continue;
+                }
+                if bytes[i] == b'\n' {
+                    line += 1;
+                }
+                if bytes[i] == b'"' {
+                    i += 1;
+                    break;
+                }
+                i += 1;
+            }
+            continue;
+        }
+        // Check for `#![allow(unsafe_code)]` / `#[allow(unsafe_code)]`
+        if content[i..].starts_with(allow_attr) {
+            return Some(line);
+        }
+        // Check for standalone Rust keyword token `unsafe`
+        if (b.is_ascii_alphabetic() || b == b'_')
+            && (i == 0 || !(bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'_'))
+        {
+            let start = i;
+            while i < len && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_') {
+                i += 1;
+            }
+            if &content[start..i] == kw {
+                return Some(line);
+            }
+            continue;
+        }
+        i += 1;
+    }
+    None
+}
+
 fn scan_for_unsafe(dir: &Path, errors: &mut Vec<String>) {
     let Ok(entries) = fs::read_dir(dir) else {
         return;
@@ -694,22 +778,13 @@ fn scan_for_unsafe(dir: &Path, errors: &mut Vec<String>) {
             scan_for_unsafe(&path, errors);
         } else if path.extension().and_then(|e| e.to_str()) == Some("rs")
             && let Ok(content) = fs::read_to_string(&path)
+            && let Some(line_no) = find_forbidden_unsafe_line(&content)
         {
-            for (idx, line) in content.lines().enumerate() {
-                let trimmed = line.trim();
-                if trimmed.starts_with("//") {
-                    continue;
-                }
-                let block_needle = concat!("unsa", "fe {");
-                let fn_needle = concat!("unsa", "fe fn ");
-                if trimmed.contains(block_needle) || trimmed.starts_with(fn_needle) {
-                    errors.push(format!(
-                        "Forbidden unsafe code in {}:{}",
-                        path.display(),
-                        idx + 1
-                    ));
-                }
-            }
+            errors.push(format!(
+                "Forbidden unsafe code in {}:{}",
+                path.display(),
+                line_no
+            ));
         }
     }
 }
@@ -813,5 +888,20 @@ mod tests {
     fn check_repo_detects_missing_root_manifest() {
         let errors = check_repo(Path::new("nonexistent-dir-for-test"));
         assert!(!errors.is_empty(), "expected missing manifest error");
+    }
+
+    #[test]
+    fn rui_27_unsafe_scanner_catches_all_variants_and_ignores_comments_and_strings() {
+        let u = concat!("unsa", "fe");
+        assert!(find_forbidden_unsafe_line(&format!("pub {u} fn demo() {{}}")).is_some());
+        assert!(find_forbidden_unsafe_line(&format!("{u} impl Send for Foo {{}}")).is_some());
+        assert!(find_forbidden_unsafe_line(&format!("{u} trait Bar {{}}")).is_some());
+        assert!(find_forbidden_unsafe_line(&format!("{u} extern \"C\" {{}}")).is_some());
+        assert!(find_forbidden_unsafe_line(&format!("{u}\n{{}}")).is_some());
+        assert!(find_forbidden_unsafe_line(&format!("#![allow({u}_code)]")).is_some());
+        // Comments & string literals must not false-trigger
+        assert!(find_forbidden_unsafe_line(&format!("// {u} fn ok() {{}}")).is_none());
+        assert!(find_forbidden_unsafe_line(&format!("/* {u} {{}} */ fn ok() {{}}")).is_none());
+        assert!(find_forbidden_unsafe_line(&format!("let msg = \"{u} blocked\";")).is_none());
     }
 }

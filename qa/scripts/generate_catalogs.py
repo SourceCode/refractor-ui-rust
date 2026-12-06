@@ -318,12 +318,12 @@ def extract_crate_api_catalog() -> dict:
                 "functions": len(pub_fns),
             },
         })
-    return {"version": "1.3.0", "crates": crates_info}
+    return {"version": "1.3.1", "crates": crates_info}
 
 
 def build_cli_reference() -> dict:
     return {
-        "version": "1.3.0",
+        "version": "1.3.1",
         "binaries": [
             {
                 "name": "refractor",
@@ -567,7 +567,7 @@ def main():
     groups = sorted({c["group"] for c in enriched_components})
     doc_index = {
         "name": "Refractor UI for Rust",
-        "version": "1.3.0",
+        "version": "1.3.1",
         "homepage": "https://sourcecode.github.io/refractor-ui-rust/",
         "repository": "https://github.com/SourceCode/refractor-ui-rust",
         "counts": {
@@ -612,7 +612,7 @@ def main():
     )
 
     # Write docs/llms.txt
-    llms_txt = f"""# Refractor UI for Rust (v1.3.0)
+    llms_txt = f"""# Refractor UI for Rust (v1.3.1)
 
 > Native GPU-accelerated Rust desktop UI framework built on Zed's GPUI (`gpui 0.2.2`) with Iced-inspired declarative ergonomics (`RefractorApp`), 491 components across 76 categories, 67 multi-material themes, 13 material archetypes, 10 optical shaders, 9 GPU FX overlays, and strict `#![forbid(unsafe_code)]` governance.
 

@@ -1,6 +1,6 @@
 {
   "name": "Refractor UI for Rust",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "homepage": "https://sourcecode.github.io/refractor-ui-rust/",
   "repository": "https://github.com/SourceCode/refractor-ui-rust",
   "counts": {

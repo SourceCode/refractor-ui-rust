@@ -1,6 +1,6 @@
 # Refractor Optical Glass UI Framework for Rust (`refractor-ui-rust`)
 
-[![Release v1.3.0](https://img.shields.io/badge/release-v1.3.0-e75c24?style=flat-square)](https://github.com/SourceCode/refractor-ui-rust/releases/tag/v1.3.0)
+[![Release v1.3.1](https://img.shields.io/badge/release-v1.3.1-e75c24?style=flat-square)](https://github.com/SourceCode/refractor-ui-rust/releases/tag/v1.3.1)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1d4ed8?style=flat-square)](./LICENSE)
 [![Rust: 1.88+](https://img.shields.io/badge/rust-1.88%2B-26bc92?style=flat-square)](./Cargo.toml)
 [![Site](https://img.shields.io/badge/docs-GitHub%20Pages-38bdf8?style=flat-square)](https://sourcecode.github.io/refractor-ui-rust/)

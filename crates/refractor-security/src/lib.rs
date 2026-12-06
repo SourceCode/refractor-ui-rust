@@ -75,13 +75,13 @@ pub fn clamp_f64(value: f64, min: f64, max: f64, fallback: f64) -> f64 {
     value.clamp(safe_min, safe_max)
 }
 
-/// Strips ASCII control characters (0x00..0x1F and 0x7F).
+/// Strips ASCII control characters (0x00..0x1F and 0x7F) and Unicode bidirectional override controls.
 fn strip_control_chars(input: &str) -> String {
     input
         .chars()
         .filter(|&c| {
             let code = c as u32;
-            code >= 32 && code != 127
+            code >= 32 && code != 127 && !matches!(code, 0x202A..=0x202E | 0x2066..=0x2069)
         })
         .collect()
 }
@@ -89,7 +89,7 @@ fn strip_control_chars(input: &str) -> String {
 /// Validates and sanitizes user-provided URLs against XSS and protocol injection.
 ///
 /// Allows `http:`, `https:`, `mailto:`, hash fragments (`#`), and relative paths (`/`, `./`, `../`).
-/// Rejects protocol-relative URLs (`//evil.com`), `javascript:`, `vbscript:`, and `data:text/html`.
+/// Rejects protocol-relative URLs (`//evil.com`, `/\evil.com`, `\/evil.com`), `javascript:`, `vbscript:`, and `data:text/html`.
 /// Optionally permits safe base64 raster `data:image/(png|jpeg|jpg|webp|gif);base64,...` URIs.
 pub fn sanitize_url(raw_url: &str, allow_raster_data_uri: bool) -> String {
     let cleaned = strip_control_chars(raw_url);
@@ -98,10 +98,16 @@ pub fn sanitize_url(raw_url: &str, allow_raster_data_uri: bool) -> String {
         return String::new();
     }
 
-    if trimmed.starts_with('/') && !trimmed.starts_with("//") {
+    if trimmed.starts_with('/')
+        && !trimmed.starts_with("//")
+        && !trimmed.starts_with("/\\")
+        && !trimmed.contains('\\')
+    {
         return trimmed.to_owned();
     }
-    if trimmed.starts_with('#') || trimmed.starts_with("./") || trimmed.starts_with("../") {
+    if trimmed.starts_with('#')
+        || ((trimmed.starts_with("./") || trimmed.starts_with("../")) && !trimmed.contains('\\'))
+    {
         return trimmed.to_owned();
     }
 
@@ -138,44 +144,126 @@ fn is_valid_raster_data_uri(lower: &str, original: &str) -> bool {
     false
 }
 
-/// Extracts an HTML attribute value (double-quoted, single-quoted, or unquoted) case-insensitively.
-fn extract_html_attr(attrs: &str, target: &str) -> Option<String> {
-    let lower = attrs.to_ascii_lowercase();
-    let bytes = lower.as_bytes();
-    let target_bytes = target.as_bytes();
-    let mut idx = 0;
+/// Finds the byte index of the first unquoted `>` closing an HTML tag starting at `<`.
+fn find_quote_aware_tag_end(after_lt: &str) -> Option<usize> {
+    let bytes = after_lt.as_bytes();
+    let mut quote: Option<u8> = None;
+    for (idx, &b) in bytes.iter().enumerate().skip(1) {
+        if let Some(q) = quote {
+            if b == q {
+                quote = None;
+            }
+        } else if b == b'"' || b == b'\'' {
+            quote = Some(b);
+        } else if b == b'>' {
+            return Some(idx);
+        }
+    }
+    None
+}
 
-    while idx + target_bytes.len() <= bytes.len() {
-        if &bytes[idx..idx + target_bytes.len()] == target_bytes {
-            let boundary_before = idx == 0 || !bytes[idx - 1].is_ascii_alphanumeric();
-            let mut cursor = idx + target_bytes.len();
+/// Skips a balanced dangerous HTML block subtree (e.g. `<svg><svg></svg>...</svg>`).
+/// Returns `None` if no matching closing tag exists so callers can fail closed.
+fn skip_balanced_dangerous_subtree<'a>(after_open: &'a str, tag_name: &str) -> Option<&'a str> {
+    let mut rest = after_open;
+    let mut depth: usize = 1;
+
+    while let Some(lt) = rest.find('<') {
+        let after_lt = &rest[lt..];
+        let gt = find_quote_aware_tag_end(after_lt)?;
+        let inner = after_lt[1..gt].trim();
+        let (is_closing, body) = if let Some(stripped) = inner.strip_prefix('/') {
+            (true, stripped.trim_start())
+        } else {
+            (false, inner)
+        };
+        let name_end = body
+            .find(|c: char| !c.is_ascii_alphanumeric())
+            .unwrap_or(body.len());
+        let current = body[..name_end].to_ascii_lowercase();
+        let self_closing = !is_closing && inner.ends_with('/');
+
+        if current == tag_name {
+            if is_closing {
+                depth = depth.saturating_sub(1);
+                if depth == 0 {
+                    return Some(&after_lt[gt + 1..]);
+                }
+            } else if !self_closing {
+                depth = depth.saturating_add(1);
+            }
+        }
+        rest = &after_lt[gt + 1..];
+    }
+
+    None
+}
+
+/// Extracts an HTML attribute value (double-quoted, single-quoted, or unquoted) case-insensitively
+/// using a sequential quote-aware tokenizer so quoted substrings inside other attributes cannot
+/// smuggle or override target attributes.
+fn extract_html_attr(attrs: &str, target: &str) -> Option<String> {
+    let bytes = attrs.as_bytes();
+    let mut cursor = 0;
+
+    while cursor < bytes.len() {
+        while cursor < bytes.len() && (bytes[cursor].is_ascii_whitespace() || bytes[cursor] == b'/')
+        {
+            cursor += 1;
+        }
+        if cursor >= bytes.len() {
+            break;
+        }
+
+        let name_start = cursor;
+        while cursor < bytes.len()
+            && !bytes[cursor].is_ascii_whitespace()
+            && bytes[cursor] != b'='
+            && bytes[cursor] != b'/'
+            && bytes[cursor] != b'>'
+        {
+            cursor += 1;
+        }
+        let attr_name = attrs[name_start..cursor].to_ascii_lowercase();
+
+        while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
+            cursor += 1;
+        }
+
+        let mut attr_value: Option<String> = None;
+        if cursor < bytes.len() && bytes[cursor] == b'=' {
+            cursor += 1;
             while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
                 cursor += 1;
             }
-            if boundary_before && cursor < bytes.len() && bytes[cursor] == b'=' {
-                cursor += 1;
-                while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
+            if cursor < bytes.len() {
+                let quote = bytes[cursor];
+                if quote == b'"' || quote == b'\'' {
                     cursor += 1;
+                    let val_start = cursor;
+                    while cursor < bytes.len() && bytes[cursor] != quote {
+                        cursor += 1;
+                    }
+                    attr_value = Some(attrs[val_start..cursor].to_owned());
+                    if cursor < bytes.len() {
+                        cursor += 1;
+                    }
+                } else {
+                    let val_start = cursor;
+                    while cursor < bytes.len()
+                        && !bytes[cursor].is_ascii_whitespace()
+                        && bytes[cursor] != b'>'
+                    {
+                        cursor += 1;
+                    }
+                    attr_value = Some(attrs[val_start..cursor].to_owned());
                 }
-                if cursor >= attrs.len() {
-                    return None;
-                }
-                let rest = &attrs[cursor..];
-                if let Some(stripped) = rest.strip_prefix('"') {
-                    let end = stripped.find('"').unwrap_or(stripped.len());
-                    return Some(stripped[..end].to_owned());
-                }
-                if let Some(stripped) = rest.strip_prefix('\'') {
-                    let end = stripped.find('\'').unwrap_or(stripped.len());
-                    return Some(stripped[..end].to_owned());
-                }
-                let end = rest
-                    .find(|c: char| c.is_ascii_whitespace() || c == '>')
-                    .unwrap_or(rest.len());
-                return Some(rest[..end].to_owned());
             }
         }
-        idx += 1;
+
+        if attr_name.eq_ignore_ascii_case(target) {
+            return attr_value;
+        }
     }
     None
 }
@@ -201,7 +289,7 @@ pub fn sanitize_html(raw_html: &str) -> String {
             return output;
         }
 
-        let Some(gt) = after_lt.find('>') else {
+        let Some(gt) = find_quote_aware_tag_end(after_lt) else {
             // Unclosed tag: drop remainder safely
             return output;
         };
@@ -222,17 +310,12 @@ pub fn sanitize_html(raw_html: &str) -> String {
 
         if !is_closing && DANGEROUS_BLOCK_TAGS.contains(&tag_name.as_str()) {
             let after_open = &after_lt[gt + 1..];
-            let lower_after = after_open.to_ascii_lowercase();
-            let close_needle = format!("</{tag_name}");
-            if let Some(close_pos) = lower_after.find(&close_needle) {
-                let after_close = &after_open[close_pos..];
-                if let Some(close_gt) = after_close.find('>') {
-                    rest = &after_close[close_gt + 1..];
-                    continue;
-                }
+            if let Some(next_rest) = skip_balanced_dangerous_subtree(after_open, &tag_name) {
+                rest = next_rest;
+                continue;
             }
-            rest = after_open;
-            continue;
+            // Unclosed or malformed dangerous block tag: fail closed
+            return output;
         }
 
         if ALLOWED_HTML_TAGS.contains(&tag_name.as_str()) {
@@ -286,9 +369,9 @@ pub fn sanitize_html(raw_html: &str) -> String {
 /// Neutralizes CSV / Excel formula injection (OWASP CSV Injection defense)
 /// and applies strict RFC 4180 quoting.
 pub fn sanitize_csv_cell(value: &str) -> String {
-    let trimmed_leading = value.trim_start_matches([' ', '\t', '\r']);
-    let starts_with_formula =
-        trimmed_leading.starts_with(['=', '+', '-', '@']) || value.starts_with(['\t', '\r']);
+    let trimmed_leading = value.trim_start_matches(|c: char| c.is_whitespace() || c.is_control());
+    let starts_with_formula = trimmed_leading.starts_with(['=', '+', '-', '@', '|'])
+        || value.starts_with(['\t', '\r', '\n', '|']);
 
     let mut text = if starts_with_formula {
         let mut prefixed = String::with_capacity(value.len() + 1);
@@ -462,8 +545,38 @@ impl std::fmt::Display for SwizzleValidationError {
 
 impl std::error::Error for SwizzleValidationError {}
 
+fn is_windows_reserved_device_name(segment: &str) -> bool {
+    let stem = segment.split('.').next().unwrap_or("");
+    matches!(
+        stem.to_ascii_uppercase().as_str(),
+        "CON"
+            | "PRN"
+            | "AUX"
+            | "NUL"
+            | "COM1"
+            | "COM2"
+            | "COM3"
+            | "COM4"
+            | "COM5"
+            | "COM6"
+            | "COM7"
+            | "COM8"
+            | "COM9"
+            | "LPT1"
+            | "LPT2"
+            | "LPT3"
+            | "LPT4"
+            | "LPT5"
+            | "LPT6"
+            | "LPT7"
+            | "LPT8"
+            | "LPT9"
+    )
+}
+
 /// Validates a component name and output directory for CLI swizzling, forbidding
-/// `..` path traversal and arbitrary filesystem injection (ADR-0005).
+/// `..` path traversal, absolute paths, Windows drive/UNC prefixes, reserved device
+/// names, and arbitrary filesystem injection (ADR-0005).
 pub fn validate_swizzle_target(
     component_name: &str,
     out_dir: &Path,
@@ -479,16 +592,42 @@ pub fn validate_swizzle_target(
         ));
     }
 
-    if out_dir.as_os_str().is_empty() {
-        return Err(SwizzleValidationError::UnsafeOutputPath(String::new()));
+    let raw_out = out_dir.to_string_lossy();
+    if out_dir.as_os_str().is_empty()
+        || raw_out.starts_with('/')
+        || raw_out.starts_with('\\')
+        || raw_out.chars().any(char::is_control)
+    {
+        return Err(SwizzleValidationError::UnsafeOutputPath(
+            raw_out.into_owned(),
+        ));
     }
 
+    let mut has_normal_segment = false;
     for comp in out_dir.components() {
-        if matches!(comp, Component::ParentDir) {
-            return Err(SwizzleValidationError::UnsafeOutputPath(
-                out_dir.display().to_string(),
-            ));
+        match comp {
+            Component::CurDir => {}
+            Component::Normal(seg) => {
+                let seg_str = seg.to_string_lossy();
+                if seg_str.is_empty() || is_windows_reserved_device_name(&seg_str) {
+                    return Err(SwizzleValidationError::UnsafeOutputPath(
+                        out_dir.display().to_string(),
+                    ));
+                }
+                has_normal_segment = true;
+            }
+            Component::ParentDir | Component::RootDir | Component::Prefix(_) => {
+                return Err(SwizzleValidationError::UnsafeOutputPath(
+                    out_dir.display().to_string(),
+                ));
+            }
         }
+    }
+
+    if !has_normal_segment && out_dir != Path::new(".") {
+        return Err(SwizzleValidationError::UnsafeOutputPath(
+            out_dir.display().to_string(),
+        ));
     }
 
     let file_name = format!("{}.rs", to_snake_case(component_name));
@@ -679,5 +818,62 @@ mod tests {
         assert!(!exact[1].highlighted);
         assert!(exact[2].highlighted);
         assert_eq!(split_exact("no-match", "zzz").len(), 1);
+    }
+
+    #[test]
+    fn rui_25_blocks_backslash_urls_attribute_smuggling_and_subtree_leaks() {
+        // WHATWG backslash protocol-relative URL bypasses
+        assert_eq!(sanitize_url(r"/\untrusted.invalid/redirect", false), "");
+        assert_eq!(sanitize_url(r"\/untrusted.invalid/redirect", false), "");
+        assert_eq!(sanitize_url(r"./foo\bar", false), "");
+
+        // Quote-blind attribute smuggling in extract_html_attr
+        let smuggled = r#"<a data-note='ref href="https://phish.invalid/login"' href="https://trusted.example/home">Account</a>"#;
+        let clean = sanitize_html(smuggled);
+        assert!(clean.contains("https://trusted.example/home"));
+        assert!(!clean.contains("phish.invalid"));
+
+        let synthesized = r#"<a data-note='see href="https://phish.invalid/login"'>Anchor</a>"#;
+        assert_eq!(sanitize_html(synthesized), "<a>Anchor</a>");
+
+        // Quoted `>` inside attribute must not prematurely close tag
+        let quoted_gt = r#"<a title="a > b" href="https://trusted.example/ok">Ok</a>"#;
+        assert_eq!(
+            sanitize_html(quoted_gt),
+            r#"<a href="https://trusted.example/ok" rel="noopener noreferrer">Ok</a>"#
+        );
+
+        // Nested & unclosed dangerous block subtrees must strip completely / fail closed
+        let nested_svg = r#"<p>Safe</p><svg><svg></svg><a href="https://leaked.invalid/track">Smuggled</a></svg><p>After</p>"#;
+        assert_eq!(sanitize_html(nested_svg), "<p>Safe</p><p>After</p>");
+
+        let unclosed_script =
+            r#"<p>Before</p><script><a href="https://leaked.invalid/from-script">Leaked</a>"#;
+        assert_eq!(sanitize_html(unclosed_script), "<p>Before</p>");
+
+        let malformed_svg = r#"<p>Ok</p><svg><img src="https://leaked.invalid/pixel.png" /></svg"#;
+        assert_eq!(sanitize_html(malformed_svg), "<p>Ok</p>");
+    }
+
+    #[test]
+    fn rui_26_blocks_absolute_drive_unc_and_reserved_swizzle_paths() {
+        assert!(validate_swizzle_target("PrimaryButton", Path::new("/etc/refractor")).is_err());
+        assert!(validate_swizzle_target("PrimaryButton", Path::new(r"C:\Windows\Temp")).is_err());
+        assert!(
+            validate_swizzle_target("PrimaryButton", Path::new(r"\\192.0.2.1\share\ui")).is_err()
+        );
+        assert!(validate_swizzle_target("PrimaryButton", Path::new("src/CON")).is_err());
+        assert!(validate_swizzle_target("PrimaryButton", Path::new("src/nul.txt")).is_err());
+        assert!(validate_swizzle_target("PrimaryButton", Path::new("src/ui\x00")).is_err());
+        assert!(validate_swizzle_target("PrimaryButton", Path::new("src/ui")).is_ok());
+        assert!(validate_swizzle_target("PrimaryButton", Path::new("./src/ui")).is_ok());
+    }
+
+    #[test]
+    fn rui_28_neutralizes_leading_lf_whitespace_and_pipe_csv_formulas() {
+        assert_eq!(sanitize_csv_cell("\n=SUM(1,2)"), "\"'\n=SUM(1,2)\"");
+        assert_eq!(sanitize_csv_cell(" \n=SUM(1,2)"), "\"' \n=SUM(1,2)\"");
+        assert_eq!(sanitize_csv_cell("|=1+1"), "'|=1+1");
+        assert_eq!(sanitize_csv_cell("\x0B=1+1"), "'\x0B=1+1");
     }
 }

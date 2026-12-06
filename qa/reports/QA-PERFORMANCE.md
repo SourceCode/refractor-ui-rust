@@ -1,10 +1,10 @@
 # Performance Verification Report
 
 ## Documentation Portal (Laboratory Diagnostics — Playwright Chromium)
-- **DOMContentLoaded:** `333 ms`
-- **Load Event:** `333 ms`
-- **First Contentful Paint (FCP):** `440 ms` (Target `<= 2500 ms`)
-- **Total Wall Load (including parallel JSON catalog fetch):** `1182.7 ms`
+- **DOMContentLoaded:** `179 ms`
+- **Load Event:** `215 ms`
+- **First Contentful Paint (FCP):** `856 ms` (Target `<= 2500 ms`)
+- **Total Wall Load (including parallel JSON catalog fetch):** `1083.6 ms`
 - **Cumulative Layout Shift:** Minimal / zero unintended overflow across all 13 viewports.
 
 ## Native Framework Performance Architecture

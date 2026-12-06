@@ -5,6 +5,24 @@ All notable changes to **Refractor UI for Rust** (`refractor-ui-rust`) will be d
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-06
+
+### Security
+- **HTML & URL Sanitizer Hardening (`RUI-25`, `CWE-79` / `CWE-116` / `CWE-601`, `refractor-security`):**
+  - Blocked WHATWG backslash protocol-relative URLs (`/\...`, `\/...`) and Unicode bidirectional override controls in `sanitize_url`.
+  - Replaced substring `find('>')` and quote-blind `extract_html_attr` in `sanitize_html` with a sequential quote-aware HTML tag/attribute tokenizer so quoted `href=`/`src=` substrings inside unrelated attributes cannot override or synthesize anchor/image targets.
+  - Added balanced dangerous-block subtree skipping (`skip_balanced_dangerous_subtree`) with fail-closed truncation on unclosed or malformed `<script>`, `<svg>`, `<iframe>`, and other `DANGEROUS_BLOCK_TAGS`.
+- **CLI Swizzle Workspace Confinement & Non-Clobbering Writes (`RUI-26`, `CWE-22` / `CWE-73` / `CWE-59`, `refractor-security` & `refractor-cli`):**
+  - Hardened `validate_swizzle_target` to whitelist only `Component::Normal` and `Component::CurDir`, explicitly rejecting absolute paths (`/etc/...`), Windows drive letters (`C:\...`), UNC shares (`\\host\share`), control characters, and Windows reserved device names (`CON`, `NUL`, etc.).
+  - Hardened `refractor swizzle` to reject symlinked output directories escaping the canonical workspace root and refuse overwriting existing files unless `--force` is explicitly provided.
+- **Active SHA-Pinned CI Workflows & Token-Aware `scan_for_unsafe` (`RUI-27`, `CWE-693` / `CWE-829` / `CWE-250`, `.github/workflows/` & `refractor-xtask`):**
+  - Activated `.github/workflows/ci.yml` and `.github/workflows/release.yml` with explicit least-privilege `permissions: { contents: read }`, immutable 40-character commit-SHA pinned actions (`actions/checkout`, `dtolnay/rust-toolchain`), `check-docs`, and `cargo doc` gates.
+  - Upgraded `scan_for_unsafe` in `refractor-xtask` to a comment/string-aware Rust token scanner detecting `pub unsafe fn`, `unsafe impl`, `unsafe trait`, `unsafe extern`, multiline `unsafe\n{`, and `allow(unsafe_code)`.
+- **Complete OWASP CSV Formula Neutralization (`RUI-28`, `CWE-1236`, `refractor-security`):**
+  - Hardened `sanitize_csv_cell` to trim all ASCII/Unicode whitespace and control characters (including `\n`, `\x0B`, `\x0C`) before checking `['=', '+', '-', '@', '|']` and neutralize raw leading `\t`, `\r`, `\n`, and `|`.
+- **Canonical Realpath Static Server Containment (`RUI-29`, `CWE-22`, `qa/scripts/qa_docs_playwright.mjs`):**
+  - Replaced `startsWith(DOCS_DIR)` with safe `decodeURIComponent`, `fs.realpathSync`, and `path.relative` containment checks eliminating sibling-directory prefix collisions and symlink escapes.
+
 ## [1.3.0] - 2026-12-06
 
 ### Added

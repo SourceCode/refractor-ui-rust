@@ -1,6 +1,6 @@
 # QA Executive Summary & Certification Report — Refractor UI for Rust v1.3.0
 
-- **Date:** 2026-12-06 16:16 UTC
+- **Date:** 2026-12-06 20:19 UTC
 - **Framework Version:** `1.3.0` (Rust Edition 2024, `rustc 1.99.1`, `gpui 0.2.2`)
 - **Verified Native Host:** Windows 11 x86_64 · NVIDIA GeForce RTX 4090 (Driver `32.0.16.1088`) · DirectX 12
 - **Verified Web QA Browsers:** Chromium & Firefox (Playwright headless) across 13 viewports (`320px`–`2560px`) and 25 routes under `/refractor-ui-rust/`

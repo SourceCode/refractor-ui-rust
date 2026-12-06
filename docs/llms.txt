@@ -1,4 +1,4 @@
-# Refractor UI for Rust (v1.3.0)
+# Refractor UI for Rust (v1.3.1)
 
 > Native GPU-accelerated Rust desktop UI framework built on Zed's GPUI (`gpui 0.2.2`) with Iced-inspired declarative ergonomics (`RefractorApp`), 491 components across 76 categories, 67 multi-material themes, 13 material archetypes, 10 optical shaders, 9 GPU FX overlays, and strict `#![forbid(unsafe_code)]` governance.
 
