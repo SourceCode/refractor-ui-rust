@@ -4380,7 +4380,7 @@ dependencies = [
  "refractor-tokens",
  "serde",
  "serde_json",
- "toml 0.8.23",
+ "toml 1.2.2+spec-1.1.0",
 ]
 
 [[package]]
